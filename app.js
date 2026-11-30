@@ -1727,7 +1727,7 @@ function maybeInstallHint() {
     localStorage.setItem('meidian-visits', String(visits));
     sessionStorage.setItem('meidian-visit-tick', '1');
   }
-  if (visits !== 3 || localStorage.getItem('meidian-install-dismiss')) return;
+  if (visits < 3 || localStorage.getItem('meidian-install-dismiss')) return;
   if ($('#installHint')) return;
   document.body.insertAdjacentHTML('beforeend', `
     <div class="install-hint" id="installHint">
