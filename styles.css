@@ -166,7 +166,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .step.on .dot{background:var(--accent);box-shadow:0 0 0 4px rgba(255,85,56,.18)}
 
 .reveal-screen{position:fixed;inset:0;z-index:70;background:#050403;color:#fff;
-  display:flex;flex-direction:column;justify-content:center;padding:48px 28px calc(32px + env(safe-area-inset-bottom))}
+  display:flex;flex-direction:column;justify-content:center;justify-content:safe center;overflow:auto;
+  padding:48px 28px calc(32px + env(safe-area-inset-bottom))}
+.reveal-screen>*{flex-shrink:0}
 .reveal-screen.paper{background:#f3f1ec;color:#161412}
 .reveal-line{font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:1.35;
   visibility:hidden;opacity:0;transform:translateY(10px);margin:0 0 14px}
@@ -216,7 +218,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .kept-banner .label{font-size:11px;color:var(--muted);margin-bottom:4px}
 .kept-banner .num{font-size:32px;font-weight:800;letter-spacing:-1px}
 .archive{padding:12px 2px 48px}
+.archive-ledger{border-bottom:1px solid var(--line);margin-bottom:14px}
 .archive p{font-size:17px;font-weight:600;line-height:1.65;margin:0 0 22px;max-width:18em}
+.kept-banner .share-trigger{margin-top:16px}
+.reveal-screen.paper .share-trigger{border:1px solid #161412;color:#161412}
+.share-card{width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;
+  border:0;border-radius:var(--r18);padding:14px;background:#f3f1ec;color:#0a0908;text-align:center}
+.share-card::backdrop{background:rgba(0,0,0,.7)}
+.share-card header{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.share-card h2{font-size:17px;margin:0}
+.share-card img{display:block;width:auto;max-width:100%;height:auto;max-height:min(62vh,590px);margin:auto}
+.share-card p{font-size:13px;margin:10px 0;color:#4e4943}
+.share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.share-actions button,.share-actions a{border:1px solid #0a0908;border-radius:var(--r12);
+  padding:8px 12px;font-size:13px;color:inherit;text-decoration:none}
+.share-actions button{background:#0a0908;color:#f3f1ec}
 .tri-mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 .tri-mini div{font-size:10px;color:var(--muted)}
 .tri-mini b{display:block;font-size:14px;color:#fff;margin-top:3px}
