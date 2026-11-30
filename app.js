@@ -259,6 +259,7 @@ function ledgerStats() {
     if (!Number.isNaN(date.getTime())) dates.add(date.toDateString());
     if (date >= monthStart && date < nextMonth) month += orderAmount(o);
   }
+  kept = Math.round(kept * 100) / 100;
   const title = KEPT_LEVELS.find(([min]) => kept >= min)[1];
   return { kept, month, kcal, count, days: dates.size, title, latest };
 }
