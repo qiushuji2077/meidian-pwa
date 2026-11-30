@@ -1686,6 +1686,8 @@ function clearDwell() {
 }
 
 function refreshCartBar() {
+  const hint = $('#installHint');
+  if (hint) hint.hidden = state.cart.length > 0;
   const old = $('#cartbar');
   if (old) old.remove();
   if (state.page !== 'feed' || !state.cart.length) return;
@@ -1778,8 +1780,8 @@ function render() {
   bindTop();
   bindFeedCategories();
   paintFeedWindow();
-  refreshCartBar();
   maybeInstallHint();
+  refreshCartBar();
   tickIsland();
 }
 

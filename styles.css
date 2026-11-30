@@ -263,6 +263,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   z-index:60;width:min(460px,calc(100% - 24px));background:rgba(18,14,12,.92);backdrop-filter:blur(16px);
   border:1px solid var(--line);border-radius:var(--r18);padding:12px 14px;font-size:12px;
   display:flex;justify-content:space-between;align-items:center;gap:10px}
+.install-hint[hidden]{display:none}
 .install-hint button{color:var(--accent);font-weight:800}
 
 #toast-host{position:fixed;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
