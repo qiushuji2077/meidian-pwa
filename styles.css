@@ -236,7 +236,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .archive p{font-size:17px;font-weight:600;line-height:1.65;margin:0 0 22px;max-width:18em}
 .kept-banner .share-trigger{margin-top:16px}
 .reveal-screen.paper .share-trigger{border:1px solid #161412;color:#161412}
-.share-card{width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;
+.share-overlay{align-items:center;background:rgba(0,0,0,.7)}
+.share-card{width:min(460px,calc(100% - 24px));max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);overflow:auto;
   border:0;border-radius:var(--r18);padding:14px;background:#f3f1ec;color:#0a0908;text-align:center}
 .share-card::backdrop{background:rgba(0,0,0,.7)}
 .share-card header{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}

@@ -437,7 +437,8 @@ function showShareCard(png, trigger) {
   const url = URL.createObjectURL(png);
   const file = new File([png], filename, { type: 'image/png' });
   const data = { files: [file] };
-  const dialog = document.createElement('dialog');
+  const nativeDialog = typeof window.HTMLDialogElement?.prototype.showModal === 'function';
+  const dialog = document.createElement(nativeDialog ? 'dialog' : 'div');
   dialog.className = 'share-card';
   dialog.setAttribute('aria-labelledby', 'shareCardTitle');
   dialog.innerHTML = `<header>
@@ -450,12 +451,14 @@ function showShareCard(png, trigger) {
     <button type="button" class="share-native" hidden>分享图片</button>
     <a href="${url}" download="${filename}">下载图片</a>
   </div>`;
-  dialog.querySelector('.share-close').onclick = () => dialog.close();
-  dialog.addEventListener('close', () => {
-    dialog.remove();
+  const closeButton = dialog.querySelector('.share-close');
+  const overlay = nativeDialog ? null : document.createElement('div');
+  const dismiss = () => {
+    (overlay || dialog).remove();
     URL.revokeObjectURL(url);
     trigger.focus();
-  });
+  };
+  closeButton.onclick = nativeDialog ? () => dialog.close() : dismiss;
   const share = dialog.querySelector('.share-native');
   if (navigator.share && navigator.canShare?.(data)) {
     share.hidden = false;
@@ -469,8 +472,28 @@ function showShareCard(png, trigger) {
       }
     };
   }
-  document.body.append(dialog);
-  dialog.showModal();
+  if (nativeDialog) {
+    dialog.addEventListener('close', dismiss);
+    document.body.append(dialog);
+    dialog.showModal();
+    return;
+  }
+  overlay.className = 'overlay share-overlay';
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  const last = dialog.querySelector('a[download]');
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'Escape') dismiss();
+    else if (e.key === 'Tab') {
+      const edge = e.shiftKey ? closeButton : last;
+      if (document.activeElement !== edge) return;
+      e.preventDefault();
+      (e.shiftKey ? last : closeButton).focus();
+    }
+  });
+  overlay.append(dialog);
+  document.body.append(overlay);
+  closeButton.focus();
 }
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CAT_LABEL = {
@@ -506,7 +529,7 @@ const GENERAL_FOOD_FACTS = [
 function orderFoodFacts(o) {
   const dish = o.items?.[0];
   const cat = byId(dish?.id)?.cat || dish?.cat;
-  return Object.hasOwn(FOOD_FACTS, cat) ? FOOD_FACTS[cat] : GENERAL_FOOD_FACTS;
+  return Object.prototype.hasOwnProperty.call(FOOD_FACTS, cat) ? FOOD_FACTS[cat] : GENERAL_FOOD_FACTS;
 }
 
 function foodFactFor(o) {
