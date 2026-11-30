@@ -34,6 +34,9 @@ const DRIVERS = [
 const items = [
   { id: 'mala', name: '招牌麻辣烫 · 自由选', shop: '椒麻事务所', desc: '红油底料 · 芝麻酱 · 脆豆皮 · 宽粉加量', price: 42, kcal: 850, orig: 58, cat: 'spicy', focal: '50% 48%', rating: 4.8, monthly: 428, minutes: 25, dist: '1.1km', promo: false },
   { id: 'bbq', name: '炭烤羊肉串 ×12', shop: '夜航烧烤', desc: '现烤 · 孜然辣椒 · 送烤茄子', price: 36, kcal: 780, orig: 48, cat: 'grill', focal: '50% 62%', rating: 4.9, monthly: 1204, minutes: 28, dist: '0.8km', promo: true, deal: '夜宵榜' },
+  { id: 'kaoqiezi', name: '蒜蓉烤茄子', shop: '茄火未眠', desc: '锡纸炭烤 · 蒜蓉 · 葱花红椒', price: 16.8, kcal: 280, orig: 22, cat: 'grill', focal: '50% 60%', rating: 4.7, monthly: 1360, minutes: 22, dist: '1.1km', promo: false },
+  { id: 'jichi', name: '蜜汁烤鸡翅 ×6', shop: '翅尖夜炭', desc: '蜜汁刷酱 · 炭火焦边 · 六只一份', price: 32.8, kcal: 690, orig: 42, cat: 'grill', focal: '50% 55%', rating: 4.8, monthly: 2140, minutes: 26, dist: '1.4km', promo: false },
+  { id: 'mianjin', name: '烤面筋', shop: '一签筋道', desc: '螺旋面筋 · 孜然辣粉 · 炭火刷酱', price: 18, kcal: 410, orig: 24, cat: 'grill', focal: '50% 55%', rating: 4.7, monthly: 1060, minutes: 19, dist: '0.9km', promo: false },
   { id: 'lobster', name: '蒜蓉小龙虾 中份', shop: '红壳夜市', desc: '约 4 斤 · 蒜蓉 / 麻辣可选', price: 88, kcal: 1100, orig: 128, cat: 'seafood', focal: '50% 52%', rating: 4.7, monthly: 356, minutes: 35, dist: '1.6km', promo: true, deal: '直降 40' },
   { id: 'luosifen', name: '柳州螺蛳粉加大', shop: '酸笋巷', desc: '酸笋 · 花生 · 腐竹 · 爆辣可选', price: 26, kcal: 900, orig: 35, cat: 'noodles', focal: '48% 50%', rating: 4.7, monthly: 890, minutes: 22, dist: '1.0km', promo: false },
   { id: 'fried', name: '脆皮炸鸡双拼桶', shop: '十二点半炸鸡', desc: '现炸脆皮 · 蜂蜜芥末 · 送冰可乐', price: 49.9, kcal: 1700, orig: 69, cat: 'fried', focal: '50% 44%', rating: 4.8, monthly: 892, minutes: 20, dist: '1.2km', promo: true, deal: '夜宵特惠' },
@@ -43,6 +46,10 @@ const items = [
   { id: 'pizza', name: '榴莲芝士披萨 9寸', shop: '薄边窑', desc: '金枕榴莲 · 马苏里拉 · 薄脆边', price: 58, kcal: 1500, orig: 78, cat: 'western', focal: '50% 58%', rating: 4.6, monthly: 278, minutes: 30, dist: '1.8km', promo: true, deal: '立减 20' },
   { id: 'pizza2', name: '意式番茄肉肠披萨', shop: '夜炉', desc: '萨拉米 · 罗勒 · 莫扎里拉', price: 48, kcal: 1700, orig: 68, cat: 'western', focal: '50% 48%', rating: 4.7, monthly: 241, minutes: 28, dist: '1.5km', promo: false },
   { id: 'ramen', name: '浓汤豚骨拉面加蛋', shop: '骨汤铺', desc: '12 小时熬汤 · 叉烧 · 溏心蛋', price: 45, kcal: 950, orig: 56, cat: 'noodles', focal: '50% 55%', rating: 4.8, monthly: 633, minutes: 25, dist: '0.9km', promo: false },
+  { id: 'guoqiao', name: '过桥米线', shop: '桥头热汤', desc: '热汤米线 · 肉片 · 配菜分碟', price: 39.8, kcal: 740, orig: 48, cat: 'noodles', focal: '50% 52%', rating: 4.8, monthly: 1470, minutes: 29, dist: '1.7km', promo: false },
+  { id: 'lamian', name: '兰州牛肉拉面', shop: '一勺清汤', desc: '清汤细面 · 牛肉薄片 · 白萝卜辣油', price: 26, kcal: 640, orig: 32, cat: 'noodles', focal: '50% 57%', rating: 4.8, monthly: 2630, minutes: 23, dist: '1.2km', promo: false },
+  { id: 'reganmian', name: '武汉热干面', shop: '拌到夜深', desc: '芝麻酱拌面 · 葱花 · 辣油', price: 15.8, kcal: 560, orig: 20, cat: 'noodles', focal: '50% 58%', rating: 4.7, monthly: 1940, minutes: 18, dist: '0.8km', promo: false },
+  { id: 'zhajiang', name: '老北京炸酱面', shop: '酱拌胡同', desc: '浓香炸酱 · 黄瓜丝 · 豆芽', price: 26.8, kcal: 690, orig: 34, cat: 'noodles', focal: '50% 58%', rating: 4.7, monthly: 1270, minutes: 22, dist: '1.3km', promo: false },
   { id: 'xiaomian', name: '重庆小面 · 红油豌杂', shop: '山城廿四', desc: '豌杂 · 花生碎 · 葱花 · 可调辣', price: 18, kcal: 750, orig: 25, cat: 'noodles', focal: '50% 50%', rating: 4.9, monthly: 2104, minutes: 18, dist: '0.7km', promo: false },
   { id: 'pho', name: '越南牛肉粉', shop: '南风粉店', desc: '清汤牛腱 · 香菜柠檬 · 河粉', price: 32, kcal: 550, orig: 42, cat: 'noodles', focal: '50% 48%', rating: 4.6, monthly: 198, minutes: 26, dist: '1.4km', promo: false },
   { id: 'noodles', name: '红油抄手宽面', shop: '红油栈', desc: '红油 · 抄手 · 宽面 · 花生碎', price: 28, kcal: 800, orig: 38, cat: 'spicy', focal: '50% 58%', rating: 4.7, monthly: 670, minutes: 21, dist: '1.1km', promo: false },
@@ -57,7 +64,9 @@ const items = [
   { id: 'friedrice', name: '扬州炒饭加大', shop: '老灶炒饭', desc: '粒粒分明 · 虾仁火腿', price: 24, kcal: 850, orig: 32, cat: 'rice', focal: '50% 48%', rating: 4.5, monthly: 640, minutes: 18, dist: '0.8km', promo: false },
   { id: 'xiaolongbao', name: '鲜肉小笼包 12 个', shop: '汤皮铺', desc: '皮薄汤多 · 醋姜同送', price: 26, kcal: 750, orig: 35, cat: 'dimsum', focal: '50% 46%', rating: 4.8, monthly: 733, minutes: 20, dist: '1.2km', promo: false },
   { id: 'buns', name: '流沙奶黄包 6 个', shop: '早茶夜档', desc: '现蒸 · 流心奶黄', price: 28, kcal: 870, orig: 36, cat: 'dimsum', focal: '50% 48%', rating: 4.6, monthly: 210, minutes: 22, dist: '1.5km', promo: false },
-  { id: 'roujiamo', name: '腊汁肉夹馍 ×2', shop: '白吉馍', desc: '酥脆白吉馍 · 腊汁猪肉', price: 22, kcal: 1000, orig: 30, cat: 'snack', focal: '50% 50%', rating: 4.7, monthly: 458, minutes: 19, dist: '1.0km', promo: false },
+  { id: 'roujiamo', name: '腊汁肉夹馍 ×2', shop: '白吉馍', desc: '酥脆白吉馍 · 腊汁猪肉 · 青椒丁', price: 22, kcal: 1000, orig: 30, cat: 'snack', focal: '50% 57%', rating: 4.7, monthly: 458, minutes: 19, dist: '1.0km', promo: false },
+  { id: 'lvrou', name: '驴肉火烧 ×2', shop: '火烧夜铺', desc: '层层酥皮 · 驴肉馅 · 青椒', price: 34, kcal: 790, orig: 42, cat: 'snack', focal: '50% 57%', rating: 4.7, monthly: 820, minutes: 24, dist: '1.6km', promo: false },
+  { id: 'takoyaki', name: '章鱼小丸子 8颗', shop: '丸灯小摊', desc: '章鱼丸 · 木鱼花 · 海苔和沙拉酱', price: 21.8, kcal: 480, orig: 28, cat: 'snack', focal: '50% 59%', rating: 4.8, monthly: 2190, minutes: 21, dist: '1.0km', promo: false },
   { id: 'jianbing', name: '鸡蛋煎饼果子', shop: '街口摊', desc: '薄脆 · 香菜 · 甜面酱 · 辣椒', price: 12, kcal: 480, orig: 16, cat: 'snack', focal: '50% 50%', rating: 4.6, monthly: 1102, minutes: 16, dist: '0.6km', promo: false },
   { id: 'colawings', name: '可乐鸡翅 8 只', shop: '家常夜厨', desc: '可乐卤香 · 软烂入味', price: 29, kcal: 780, orig: 39, cat: 'rice', focal: '50% 48%', rating: 4.5, monthly: 367, minutes: 24, dist: '1.3km', promo: true, deal: '今晚减 10' },
   { id: 'ducknack', name: '麻辣鸭脖礼盒', shop: '卤口', desc: '真空锁鲜 · 微辣 / 特辣', price: 35, kcal: 600, orig: 48, cat: 'snack', focal: '50% 50%', rating: 4.6, monthly: 529, minutes: 18, dist: '0.9km', promo: false },
@@ -66,6 +75,7 @@ const items = [
   { id: 'ribs', name: '蜜汁烤肋排', shop: '烟熏室', desc: '慢烤 4 小时 · 蜂蜜焦糖', price: 78, kcal: 1100, orig: 108, cat: 'grill', focal: '50% 52%', rating: 4.7, monthly: 143, minutes: 36, dist: '2.1km', promo: true, deal: '立减 30' },
   { id: 'steak', name: '黑椒菲力牛排', shop: '夜厨西餐', desc: '五分熟 · 黑椒汁 · 配时蔬', price: 68, kcal: 520, orig: 98, cat: 'western', focal: '50% 46%', rating: 4.6, monthly: 167, minutes: 32, dist: '1.9km', promo: false },
   { id: 'shrimp', name: '黄油蒜蓉虾', shop: '海风档', desc: '鲜虾 · 黄油蒜蓉 · 法棍', price: 58, kcal: 680, orig: 78, cat: 'seafood', focal: '50% 59%', rating: 4.7, monthly: 201, minutes: 28, dist: '1.6km', promo: false },
+  { id: 'huajia', name: '辣炒花甲', shop: '浪尖小炒', desc: '带壳花甲 · 干辣椒 · 葱段', price: 32.8, kcal: 390, orig: 42, cat: 'seafood', focal: '50% 55%', rating: 4.8, monthly: 1850, minutes: 23, dist: '1.3km', promo: false },
   { id: 'pasta', name: '奶油培根意面', shop: '灯塔美式', desc: '厚切培根 · 帕玛森 · 黑胡椒', price: 42, kcal: 850, orig: 56, cat: 'western', focal: '50% 60%', rating: 4.6, monthly: 255, minutes: 24, dist: '1.4km', promo: false },
   { id: 'curry', name: '日式咖喱猪排饭', shop: '一番夜食', desc: '炸猪排 · 浓郁咖喱 · 福神渍', price: 36, kcal: 1000, orig: 48, cat: 'rice', focal: '50% 58%', rating: 4.6, monthly: 344, minutes: 23, dist: '1.2km', promo: false },
   { id: 'tacos', name: '炸鸡芝士塔可', shop: '北巷堡', desc: '脆壳 · 鸡柳 · 芝士酱', price: 29, kcal: 620, orig: 39, cat: 'western', focal: '50% 48%', rating: 4.4, monthly: 188, minutes: 21, dist: '1.3km', promo: false },
@@ -73,6 +83,7 @@ const items = [
   { id: 'oden', name: '关东煮暖心套餐', shop: '二十四小时柜', desc: '萝卜 · 福袋 · 魔芋 · 鱼丸', price: 22, kcal: 330, orig: 28, cat: 'snack', focal: '50% 52%', rating: 4.6, monthly: 456, minutes: 15, dist: '0.5km', promo: false },
   { id: 'onigiri', name: '金枪鱼饭团 ×2', shop: '二十四小时柜', desc: '微波 30 秒 · 海苔香', price: 14, kcal: 420, orig: 18, cat: 'snack', focal: '50% 48%', rating: 4.4, monthly: 812, minutes: 14, dist: '0.5km', promo: false },
   { id: 'tea', name: '黑糖波波鲜奶 大杯', shop: '糖水铺', desc: '少冰 · 七分甜 · 双份波波', price: 16, kcal: 550, orig: 23, cat: 'drink', focal: '50% 82%', rating: 4.8, monthly: 1502, minutes: 15, dist: '0.6km', promo: true, deal: '第二杯半价', secondHalfPrice: true },
+  { id: 'yuni', name: '芋泥波波奶茶', shop: '芋见月亮', desc: '芋泥挂壁 · 冰奶茶 · 黑糖波波', price: 22, kcal: 470, orig: 28, cat: 'drink', focal: '50% 65%', rating: 4.8, monthly: 2930, minutes: 18, dist: '0.9km', promo: false },
   { id: 'boba', name: '黑糖珍珠鲜奶', shop: '炒糖', desc: '手炒黑糖 · Q 弹珍珠', price: 18, kcal: 460, orig: 25, cat: 'drink', focal: '50% 42%', rating: 4.7, monthly: 966, minutes: 16, dist: '0.7km', promo: false },
   { id: 'matcha', name: '抹茶生椰拿铁', shop: '绿雾', desc: '宇治抹茶 · 厚椰乳 · 奶盖', price: 22, kcal: 320, orig: 29, cat: 'drink', focal: '50% 40%', rating: 4.6, monthly: 388, minutes: 17, dist: '0.8km', promo: false },
   { id: 'lemon', name: '手打柠檬茶', shop: '酸柠', desc: '鲜柠 · 香水柠檬 · 微糖', price: 15, kcal: 100, orig: 22, cat: 'drink', focal: '50% 42%', rating: 4.6, monthly: 720, minutes: 14, dist: '0.6km', promo: false },
@@ -103,11 +114,17 @@ const items = [
   { id: 'dyice', name: '柠檬水 + 香草冰淇淋', shop: '冰灯小站', desc: '少冰 · 正常糖 · 门口永远在排队', price: 8, kcal: 270, orig: 12, cat: 'drink', focal: '50% 55%', rating: 4.6, monthly: 510000, minutes: 14, dist: '0.5km', promo: true, deal: '直播爆款' },
   { id: 'dytea', name: '茉莉鲜奶茶', shop: '夜壶茶舍', desc: '原叶鲜奶茶 · 少冰七分糖 · 标准杯', price: 16, kcal: 300, orig: 22, cat: 'drink', focal: '50% 40%', rating: 4.7, monthly: 197000, minutes: 16, dist: '0.7km', promo: true, deal: '已售 19万' },
   { id: 'dyhotpot', name: '牛油火锅食材套餐', shop: '涮夜补给站', desc: '一人食 · 毛肚虾滑 · 回家自己煮', price: 49.9, kcal: 2100, orig: 79.9, cat: 'spicy', focal: '50% 66%', rating: 4.7, monthly: 98000, minutes: 28, dist: '1.2km', promo: true, deal: '直播爆款' },
+  { id: 'maoxuewang', name: '毛血旺', shop: '沸夜红钵', desc: '鸭血 · 毛肚 · 豆芽红汤', price: 48, kcal: 850, orig: 62, cat: 'spicy', focal: '50% 57%', rating: 4.8, monthly: 1570, minutes: 29, dist: '1.5km', promo: false },
+  { id: 'xiangguo', name: '麻辣香锅', shop: '火候正旺', desc: '干锅翻炒 · 虾 · 藕片和西兰花', price: 46.8, kcal: 920, orig: 58, cat: 'spicy', focal: '50% 60%', rating: 4.8, monthly: 2410, minutes: 26, dist: '1.2km', promo: false },
+  { id: 'budae', name: '韩式部队锅', shop: '夜炉咕嘟', desc: '午餐肉香肠 · 泡菜 · 芝士泡面', price: 49.8, kcal: 1180, orig: 62, cat: 'spicy', focal: '50% 56%', rating: 4.7, monthly: 1020, minutes: 30, dist: '1.8km', promo: false },
   { id: 'dycasing', name: '脆皮淀粉肠 ×5', shop: '夜市淀粉肠', desc: '现炸 · 刷酱 · 半夜刷到就会下单', price: 12, kcal: 650, orig: 18, cat: 'snack', focal: '50% 44%', rating: 4.4, monthly: 331000, minutes: 16, dist: '0.6km', promo: true, deal: '已售 33万' },
   { id: 'dybeef', name: '酸汤肥牛米线', shop: '酸汤馆', desc: '金汤肥牛 · 米线 · 加一份牛肉', price: 32, kcal: 720, orig: 45, cat: 'noodles', focal: '50% 58%', rating: 4.7, monthly: 125000, minutes: 24, dist: '1.1km', promo: true, deal: '直播爆款' },
   { id: 'dyskewer', name: '炸串拼盘', shop: '路边炸串', desc: '鸡软骨年糕面筋 · 刷干料', price: 28, kcal: 1250, orig: 39, cat: 'fried', focal: '50% 52%', rating: 4.6, monthly: 220000, minutes: 20, dist: '0.8km', promo: true, deal: '已售 22万' },
   { id: 'dyneck', name: '锁鲜装鸭脖', shop: '夜卤鸭档', desc: '微辣 · 真空锁鲜 · 追剧必备', price: 29.9, kcal: 550, orig: 42, cat: 'snack', focal: '50% 62%', rating: 4.6, monthly: 156000, minutes: 18, dist: '0.9km', promo: false },
   { id: 'dydumpling', name: '鲜肉云吞 20只', shop: '云角饺铺', desc: '鲜肉馅 · 清汤葱花 · 一人食刚好', price: 22, kcal: 1050, orig: 32, cat: 'dimsum', focal: '50% 58%', rating: 4.7, monthly: 84000, minutes: 20, dist: '1.0km', promo: true, deal: '直播爆款' },
+  { id: 'changfen', name: '鲜虾肠粉', shop: '白汽肠粉', desc: '薄透粉皮 · 整虾 · 甜豉汁', price: 24.8, kcal: 370, orig: 32, cat: 'dimsum', focal: '50% 54%', rating: 4.8, monthly: 2310, minutes: 21, dist: '0.8km', promo: false },
+  { id: 'suancaijiaozi', name: '酸菜猪肉水饺', shop: '一笼夜话', desc: '酸菜猪肉馅 · 清水煮 · 蘸碟', price: 26, kcal: 650, orig: 32, cat: 'dimsum', focal: '50% 55%', rating: 4.7, monthly: 1030, minutes: 22, dist: '1.1km', promo: false },
+  { id: 'shaomai', name: '糯米烧卖', shop: '糯香早到', desc: '薄皮收口 · 酱香糯米 · 竹笼蒸', price: 17.8, kcal: 520, orig: 23, cat: 'dimsum', focal: '50% 57%', rating: 4.7, monthly: 1560, minutes: 18, dist: '0.9km', promo: false },
   { id: 'dychop', name: '咔嚓鸡排', shop: '咔嚓鸡排', desc: '现炸大片 · 撒料 · 边走边吃', price: 13.9, kcal: 600, orig: 19.9, cat: 'fried', focal: '50% 54%', rating: 4.5, monthly: 412000, minutes: 16, dist: '0.7km', promo: true, deal: '已售 41万' },
   { id: 'dyshaxian', name: '鸭腿套餐', shop: '阿灯卤饭铺', desc: '卤鸭腿 · 蒸饺 · 米饭 · 深夜还开', price: 18, kcal: 850, orig: 25, cat: 'rice', focal: '50% 61%', rating: 4.4, monthly: 173000, minutes: 18, dist: '0.6km', promo: false },
   { id: 'dycold', name: '烤冷面', shop: '东北烤冷面', desc: '铁板现煎 · 甜面酱火腿肠 · 刷蛋', price: 12, kcal: 550, orig: 16, cat: 'snack', focal: '50% 62%', rating: 4.5, monthly: 119000, minutes: 17, dist: '0.8km', promo: true, deal: '直播爆款' },
@@ -128,10 +145,17 @@ const items = [
   { id: 'ziyan-liangcai', name: '夫妻肺片 / 口水鸡拼盘', shop: '卤灯小馆', desc: '肺片 · 口水鸡 · 花生碎花椒', price: 42, kcal: 850, orig: 62, cat: 'luwei', focal: '50% 55%', rating: 4.7, monthly: 98000, minutes: 20, dist: '1.0km', promo: true, deal: '直播爆款' },
 
   { id: 'congee', name: '砂锅海鲜粥', shop: '粥火未熄', desc: '砂锅米粥 · 带壳鲜虾 · 葱花', price: 29.9, kcal: 460, orig: 39, cat: 'rice', focal: '50% 63%', rating: 4.8, monthly: 1260, minutes: 26, dist: '1.2km', promo: false },
+  { id: 'pidanzhou', name: '皮蛋瘦肉粥（配油条）', shop: '半夜粥灯', desc: '米粥慢熬 · 皮蛋瘦肉 · 配酥油条', price: 22.8, kcal: 540, orig: 29, cat: 'rice', focal: '50% 56%', rating: 4.8, monthly: 2430, minutes: 22, dist: '1.0km', promo: false },
+  { id: 'gyudon', name: '日式牛丼（温泉蛋）', shop: '夕火丼屋', desc: '薄切牛肉 · 甜洋葱 · 温泉蛋和红姜', price: 36.8, kcal: 790, orig: 46, cat: 'rice', focal: '50% 54%', rating: 4.8, monthly: 1730, minutes: 23, dist: '1.3km', promo: false },
+  { id: 'lurou', name: '台式卤肉饭（卤蛋）', shop: '灯下卤碗', desc: '酱香肉丁 · 卤蛋半颗 · 青菜', price: 28.8, kcal: 730, orig: 36, cat: 'rice', focal: '50% 56%', rating: 4.8, monthly: 2340, minutes: 20, dist: '1.1km', promo: false },
   { id: 'chuanchuan', name: '热锅串串', shop: '签签有火', desc: '麻辣红汤 · 莲藕片 · 菌菇蔬菜串', price: 36.9, kcal: 780, orig: 49, cat: 'spicy', focal: '50% 53%', rating: 4.7, monthly: 2150, minutes: 25, dist: '1.6km', promo: false },
   { id: 'oyster', name: '蒜蓉烤生蚝 ×7', shop: '六点蚝炉', desc: '炭火带壳烤 · 蒜蓉 · 葱花红椒', price: 39.9, kcal: 480, orig: 56, cat: 'seafood', focal: '50% 62%', rating: 4.8, monthly: 1830, minutes: 24, dist: '1.4km', promo: false },
   { id: 'chaohefen', name: '干炒牛河', shop: '锅边起雾', desc: '宽河粉 · 牛肉片 · 豆芽葱段', price: 27.9, kcal: 780, orig: 36, cat: 'noodles', focal: '50% 61%', rating: 4.7, monthly: 1480, minutes: 21, dist: '0.9km', promo: false },
   { id: 'tangshui', name: '杨枝甘露', shop: '月下甜盏', desc: '芒果块 · 西米 · 椰奶底', price: 19.9, kcal: 320, orig: 26, cat: 'sweet', focal: '50% 64%', rating: 4.8, monthly: 1960, minutes: 17, dist: '0.8km', promo: false },
+  { id: 'jiuniang', name: '酒酿小圆子', shop: '糯月糖铺', desc: '米酒糟 · 糯米小圆子 · 枸杞桂花', price: 18.8, kcal: 320, orig: 25, cat: 'sweet', focal: '50% 55%', rating: 4.8, monthly: 1340, minutes: 20, dist: '0.9km', promo: false },
+  { id: 'shuangpinai', name: '双皮奶（红豆）', shop: '奶皮小碗', desc: '嫩奶皮 · 蜜红豆 · 冷藏入口', price: 19.8, kcal: 330, orig: 26, cat: 'sweet', focal: '50% 58%', rating: 4.7, monthly: 1590, minutes: 19, dist: '1.0km', promo: false },
+  { id: 'shuiguolao', name: '鲜切水果捞', shop: '果灯夜甜', desc: '芒果西瓜火龙果 · 鲜切拌奶底', price: 25.8, kcal: 360, orig: 34, cat: 'sweet', focal: '50% 58%', rating: 4.7, monthly: 1780, minutes: 23, dist: '1.2km', promo: false },
+  { id: 'qingbuliang', name: '海南清补凉', shop: '椰影糖摊', desc: '椰奶碎冰 · 豆类 · 西瓜和芋圆', price: 22.8, kcal: 410, orig: 29, cat: 'sweet', focal: '50% 54%', rating: 4.8, monthly: 1640, minutes: 21, dist: '1.2km', promo: false },
 ];
 items.forEach(x => { x.img = img(x.id); });
 
@@ -156,6 +180,7 @@ const state = {
   moods: readStore('meidian-moods', []),
   wanted: readStore('meidian-wanted', []),
   hasRevealed: localStorage.getItem('meidian-revealed') === '1',
+  lastFoodFact: readStore('meidian-last-food-fact', ''),
   category: '',
   categoryScroll: 0,
   playlist: [],
@@ -235,6 +260,7 @@ function save() {
     localStorage.setItem('meidian-moods', JSON.stringify(state.moods));
     localStorage.setItem('meidian-wanted', JSON.stringify(state.wanted));
     localStorage.setItem('meidian-stay', JSON.stringify(state.stay));
+    localStorage.setItem('meidian-last-food-fact', JSON.stringify(state.lastFoodFact));
     if (state.hasRevealed) localStorage.setItem('meidian-revealed', '1');
   } catch (_) { /* quota or private mode */ }
 }
@@ -383,6 +409,7 @@ async function makeShareCard(o, ledger) {
   text(`本月留下 ${money(ledger.month)}`, 72, 1142, 35, NIGHT, 600, 450);
   text(`累计留下 ${money(ledger.kept)}`, 528, 1142, 35, NIGHT, 600, 480);
   text(ledger.title, 72, 1222, 49, NIGHT, 800);
+  text('冷知识 · ' + foodFactFor(o), 72, 1264, 23, NIGHT, 600);
   fill(0, 1280, 1080, 160, NIGHT);
   text(SHARE_FOOTER, 72, 1371, 34, PAPER);
   text('热量与运动换算仅为估算', 72, 1413, 23, PAPER);
@@ -451,6 +478,41 @@ const CAT_LABEL = {
   western: '西式', rice: '米饭', dimsum: '点心', snack: '小吃', drink: '饮料', sweet: '甜品',
   barbecue: '烤肉', frog: '牛蛙', regional: '地方菜', shengjian: '生煎', luwei: '卤味',
 };
+
+const FOOD_FACTS = {
+  spicy: ['辣椒素会激活感知热的受体，所以辣起来像在发烫。', '花椒的麻不是辣，它会让触觉神经发出类似振动的信号。', '辣椒素难溶于水，喝清水不容易带走口中的辣味来源。'],
+  grill: ['烤串表面变褐时，氨基酸和糖的反应会产生许多香气。', '食物表面水分蒸发后，温度更容易升高，烤色也更容易出现。', '木炭上落下的油脂会冒烟，部分烟中物质会附在食物上。'],
+  fried: ['下锅后冒出的小泡，大多来自食物里的水变成蒸汽。', '炸物放久会回软，内里的水分会慢慢移到酥壳上。', '裹粉炸出的酥壳常带小孔，水分蒸发时就会留下孔隙。'],
+  seafood: ['虾加热变红，是因为原先与蛋白质结合的虾青素显露了颜色。', '花甲受热时，闭壳肌不再拉紧，两片壳便容易张开。', '鱿鱼受热时，肌肉蛋白会收缩，切开的表面也容易卷起。'],
+  noodles: ['小麦面团里的面筋像一张网，让面条可以拉长而不断。', '米线主要靠米淀粉形成结构，不靠小麦面筋撑起。', '煮面水变浑，是因为有一部分淀粉从面条表面跑进了水里。'],
+  western: ['咬开酥皮看到的层，多是水变成蒸汽后把面皮撑开的。', '奶酪能不能拉丝，和蛋白质网络、水分及酸度都有关系。', '面包烤出褐色外壳，并不全是糖焦化，也有美拉德反应。'],
+  rice: ['米粒吸水加热后，淀粉颗粒膨胀，米饭才变得软糯。', '糯米的淀粉几乎都是支链淀粉，煮熟后特别黏。', '米饭冷却后，部分淀粉会重新排列，米粒因此变硬。'],
+  dimsum: ['蒸笼里的蒸汽遇到较凉的点心会凝成水，同时传递热量。', '发面里的酵母会释放二氧化碳，蒸好的面点才有气孔。', '肠粉的米浆遇热会凝成薄皮，主要靠米淀粉吸水膨胀。'],
+  snack: ['堵住鼻子时，还能尝到咸甜，却会少闻到很多食物香气。', '脆壳破裂时发出的声音，也会影响人对酥脆的判断。', '海苔的鲜味不只来自盐，它还含有天然的谷氨酸。'],
+  drink: ['汽水开盖后压力降低，溶在里面的二氧化碳就更容易冒出来。', '茶里的咖啡因能暂时阻挡一部分传递困意的腺苷信号。', '奶茶里的珍珠有嚼劲，主要来自煮熟后形成凝胶的木薯淀粉。'],
+  sweet: ['冰淇淋里的冰晶越小，通常越不容易吃出冰碴。', '酒酿发酵时，米里的淀粉先被分解成糖，酵母再利用其中一部分。', '鲜切苹果会变褐，是因为果肉里的酶接触了空气中的氧气。'],
+  barbecue: ['肉还没烤到表面变褐，里面的肌肉蛋白就已经在受热变化。', '烤肉的油滴落到火上时，可能使火焰突然变大。', '薄肉片比厚肉块更快热透，因为热量到中心的路更短。'],
+  frog: ['蛙腿肉受热会从半透明变得不透明，和肌肉蛋白变性有关。', '蛙腿关节周围有胶原蛋白，湿热炖煮时部分会变成明胶。', '蛙腿切成小块后更快热透，因为每块肉的中心离表面更近。'],
+  regional: ['酸菜的酸味主要来自乳酸菌发酵时产生的乳酸。', '皮蛋制作时，碱使蛋白质发生变化，形成有弹性的凝胶。', '芝麻磨成酱时，细胞被磨破，原本藏在里面的油就释放出来。'],
+  shengjian: ['锅里加水后盖上锅盖，蒸汽帮忙把生煎的上半部蒸熟。', '煎底变脆，靠的是锅底接触传热和水分散失。', '生煎里的皮冻遇热会融化，变成咬开时流出来的汤。'],
+  luwei: ['卤汁冷却后能凝住，有时是肉里的胶原变成了明胶。', '八角闻起来偏甜，是香气带来的感觉，不等于加了糖。', '盐和部分水溶性调味成分能从卤汁慢慢扩散进食材。'],
+};
+const GENERAL_FOOD_FACTS = [
+  '饥饿感会随作息和进餐习惯变化，并不只取决于胃里有没有食物。',
+  '食物离开胃的速度并不固定，会受食物的形态和成分影响。',
+  '想吃东西不一定是胃空了，气味和熟悉的场景也会勾起食欲。',
+];
+
+function orderFoodFacts(o) {
+  const dish = o.items?.[0];
+  const cat = byId(dish?.id)?.cat || dish?.cat;
+  return Object.hasOwn(FOOD_FACTS, cat) ? FOOD_FACTS[cat] : GENERAL_FOOD_FACTS;
+}
+
+function foodFactFor(o) {
+  const facts = orderFoodFacts(o);
+  return facts.includes(o.foodFact) ? o.foodFact : facts[0];
+}
 
 function orderEtaMinutes(list, total, fastDelivery) {
   if (fastDelivery) return 1;
@@ -1347,8 +1409,11 @@ function markDelivered(o) {
   if (state.page === 'delivery') startReveal(o);
 }
 
-function moodBlock() {
-  return `<div class="mood" id="rMood" aria-hidden="true">
+function moodBlock(fact) {
+  return `<div class="food-fact" id="rFact" aria-hidden="true">
+    <b>冷知识</b><p>${fact}</p>
+  </div>
+  <div class="mood" id="rMood" aria-hidden="true">
     <label>现在还想吃吗？</label>
     <div class="mood-btns">
       <button type="button" data-mood="still">还是很想吃</button>
@@ -1367,7 +1432,11 @@ function moodBlock() {
   </div>`;
 }
 
-function showRevealChoices() {
+function showRevealChoices(o) {
+  revealShow($('#rFact'));
+  state.lastFoodFact = o.foodFact;
+  syncListedOrder(o);
+  save();
   revealShow($('#rMood'));
   revealShow($('#rNav'));
 }
@@ -1505,6 +1574,8 @@ function startReveal(o) {
   cancelAnimationFrame(state.mapRaf);
   state.page = 'reveal';
   const amt = orderAmount(o);
+  const facts = orderFoodFacts(o);
+  if (!facts.includes(o.foodFact)) o.foodFact = pick(facts.filter(fact => fact !== state.lastFoodFact));
   const first = !state.hasRevealed;
   const slow = reduce();
   const t = (fn, ms) => schedule(fn, slow ? 0 : ms);
@@ -1521,7 +1592,7 @@ function startReveal(o) {
         <div><span>实际支付</span><b>¥0</b></div>
         <div><span>留下</span><b>${money(amt)}</b></div>
       </div>
-      ${moodBlock()}
+      ${moodBlock(o.foodFact)}
     </div>`;
     bindRevealActions(o, amt);
     const cutToPaper = () => {
@@ -1544,7 +1615,7 @@ function startReveal(o) {
       revealShow($('#r3'));
       revealShow($('#rBrand'), 'gone');
       revealShow($('#rTri'));
-      showRevealChoices();
+      showRevealChoices(o);
       lockBrand();
     } else {
       revealShow($('#r1'), 'cut');
@@ -1553,7 +1624,7 @@ function startReveal(o) {
       t(() => revealShow($('#rBrand')), 3400);
       t(() => { $('#rBrand')?.classList.add('gone'); lockBrand(); }, 4200);
       t(() => revealShow($('#rTri')), 4800);
-      t(showRevealChoices, 5200);
+      t(() => showRevealChoices(o), 5200);
     }
     return;
   }
@@ -1562,17 +1633,17 @@ function startReveal(o) {
   $('#app').innerHTML = `<div class="reveal-screen paper" id="revealScreen">
     <p class="reveal-line" id="r1" aria-hidden="true">又一单，没有真的发生。</p>
     <p class="reveal-line" id="r2" aria-hidden="true">${money(amt)} 留下了。</p>
-    ${moodBlock()}
+    ${moodBlock(o.foodFact)}
   </div>`;
   bindRevealActions(o, amt);
   if (slow) {
     revealShow($('#r1'));
     revealShow($('#r2'));
-    showRevealChoices();
+    showRevealChoices(o);
   } else {
     t(() => revealShow($('#r1')), 200);
     t(() => revealShow($('#r2')), 700);
-    t(showRevealChoices, 1300);
+    t(() => showRevealChoices(o), 1300);
   }
 }
 

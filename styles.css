@@ -202,6 +202,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .tri b{display:block;font-size:16px;font-weight:800;margin-top:4px}
 .tri span{font-size:10px;color:rgba(255,255,255,.4)}
 .reveal-screen.paper .tri span{color:#615b53}
+.food-fact{visibility:hidden;opacity:0;border-left:2px solid #9b9184;padding:0 0 0 10px;margin:0 0 16px}
+.food-fact.on{visibility:visible;opacity:1;transition:opacity .5s ease}
+.food-fact b{font-size:11px;color:#615b53;letter-spacing:.08em}
+.food-fact p{font-size:14px;line-height:1.5;margin:3px 0 0}
 .mood{visibility:hidden;opacity:0}
 .mood.on{visibility:visible;opacity:1;transition:opacity .5s ease}
 .mood label{display:block;font-size:13px;margin-bottom:10px;color:rgba(255,255,255,.7)}
