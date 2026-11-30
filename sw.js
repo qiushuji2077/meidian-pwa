@@ -1,4 +1,4 @@
-const CACHE = 'meidian-v12';
+const CACHE = 'meidian-v13';
 const CORE = [
   './',
   './index.html',

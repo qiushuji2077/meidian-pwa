@@ -96,7 +96,7 @@ const items = [
   { id: 'sampork', name: '三味肉松脆', shop: '夜半大仓', desc: '原味 / 扁桃仁 / 腰果 · 大袋分享', price: 59.9, kcal: 1800, orig: 79.9, cat: 'snack', focal: '50% 61%', rating: 4.8, monthly: 3300, minutes: 38, dist: '5.2km', promo: true, deal: '会员价' },
   { id: 'samoranges', name: '冻干脐橙巧克力', shop: '夜半大仓', desc: '真橙片裹巧克力 · 独立小包', price: 69.8, kcal: 1600, orig: 89.8, cat: 'snack', focal: '50% 63%', rating: 4.7, monthly: 1540, minutes: 40, dist: '5.4km', promo: false },
   { id: 'samlime', name: '小青柠汁 1.5L', shop: '夜半大仓', desc: '大瓶家庭装 · 冰镇更顺', price: 19.8, kcal: 650, orig: 28.8, cat: 'drink', focal: '50% 53%', rating: 4.6, monthly: 6100, minutes: 35, dist: '4.8km', promo: true, deal: '会员价' },
-  { id: 'samcroissant', name: '黄油可颂 9个', shop: '夜半大仓', desc: '复烤更香 · 烘焙区常备', price: 33.8, kcal: 2250, orig: 45.8, cat: 'dimsum', focal: '50% 55%', rating: 4.7, monthly: 2800, minutes: 40, dist: '5.1km', promo: false },
+  { id: 'samcroissant', name: '黄油可颂 10个', shop: '夜半大仓', desc: '复烤更香 · 烘焙区常备', price: 33.8, kcal: 2250, orig: 45.8, cat: 'dimsum', focal: '50% 55%', rating: 4.7, monthly: 2800, minutes: 40, dist: '5.1km', promo: false },
 
   { id: 'dyduckpot', name: '螺蛳鸭脚煲', shop: '柳州夜煲', desc: '鸭脚软烂 · 酸笋田螺 · 直播间常客', price: 58, kcal: 950, orig: 88, cat: 'spicy', focal: '50% 64%', rating: 4.8, monthly: 62000, minutes: 32, dist: '1.4km', promo: true, deal: '直播爆款' },
   { id: 'dyburger', name: '中国汉堡套餐', shop: '卷风堡铺', desc: '香辣鸡腿堡 · 薯条可乐 · 9.9 起那套', price: 15.9, kcal: 1060, orig: 22.9, cat: 'western', focal: '50% 57%', rating: 4.5, monthly: 284000, minutes: 18, dist: '0.9km', promo: true, deal: '已售 28万' },
