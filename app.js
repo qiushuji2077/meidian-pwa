@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const money = n => `¥${(+n).toFixed(1).replace(/\.0$/, '')}`;
+const money = n => `¥${(+n).toFixed(2).replace(/\.?0+$/, '')}`;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const vibrate = ms => {
   if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(ms);
@@ -72,7 +72,7 @@ const items = [
   { id: 'fries', name: '芝士炸薯条大份', shop: '灯塔美式', desc: '拉丝芝士 · 番茄酱蜂蜜芥末', price: 18, kcal: 620, orig: 25, cat: 'fried', focal: '50% 50%', rating: 4.5, monthly: 701, minutes: 16, dist: '1.2km', promo: false },
   { id: 'oden', name: '关东煮暖心套餐', shop: '二十四小时柜', desc: '萝卜 · 福袋 · 魔芋 · 鱼丸', price: 22, kcal: 330, orig: 28, cat: 'snack', focal: '50% 52%', rating: 4.6, monthly: 456, minutes: 15, dist: '0.5km', promo: false },
   { id: 'onigiri', name: '金枪鱼饭团 ×2', shop: '二十四小时柜', desc: '微波 30 秒 · 海苔香', price: 14, kcal: 420, orig: 18, cat: 'snack', focal: '50% 48%', rating: 4.4, monthly: 812, minutes: 14, dist: '0.5km', promo: false },
-  { id: 'tea', name: '黑糖波波鲜奶 大杯', shop: '糖水铺', desc: '少冰 · 七分甜 · 双份波波', price: 16, kcal: 550, orig: 23, cat: 'drink', focal: '50% 40%', rating: 4.8, monthly: 1502, minutes: 15, dist: '0.6km', promo: true, deal: '第二杯半价' },
+  { id: 'tea', name: '黑糖波波鲜奶 大杯', shop: '糖水铺', desc: '少冰 · 七分甜 · 双份波波', price: 16, kcal: 550, orig: 23, cat: 'drink', focal: '50% 40%', rating: 4.8, monthly: 1502, minutes: 15, dist: '0.6km', promo: true, deal: '第二杯半价', secondHalfPrice: true },
   { id: 'boba', name: '黑糖珍珠鲜奶', shop: '炒糖', desc: '手炒黑糖 · Q 弹珍珠', price: 18, kcal: 460, orig: 25, cat: 'drink', focal: '50% 42%', rating: 4.7, monthly: 966, minutes: 16, dist: '0.7km', promo: false },
   { id: 'matcha', name: '抹茶生椰拿铁', shop: '绿雾', desc: '宇治抹茶 · 厚椰乳 · 奶盖', price: 22, kcal: 320, orig: 29, cat: 'drink', focal: '50% 40%', rating: 4.6, monthly: 388, minutes: 17, dist: '0.8km', promo: false },
   { id: 'lemon', name: '手打柠檬茶', shop: '酸柠', desc: '鲜柠 · 香水柠檬 · 微糖', price: 15, kcal: 100, orig: 22, cat: 'drink', focal: '50% 42%', rating: 4.6, monthly: 720, minutes: 14, dist: '0.6km', promo: false },
@@ -87,45 +87,45 @@ const items = [
   { id: 'brunch', name: '全套美式早午餐', shop: '夜厨西餐', desc: '炒蛋 · 培根 · 松饼 · 薯饼', price: 48, kcal: 950, orig: 68, cat: 'western', focal: '50% 46%', rating: 4.5, monthly: 132, minutes: 28, dist: '1.8km', promo: true, deal: '套餐立减' },
   { id: 'feast', name: '深夜大盘分享餐', shop: '派对外卖', desc: '炸物拼盘 · 蘸酱齐全', price: 128, kcal: 2000, orig: 168, cat: 'fried', focal: '50% 48%', rating: 4.6, monthly: 98, minutes: 38, dist: '2.0km', promo: true, deal: '直降 40' },
 
-  { id: 'samswiss', name: '原味伯爵瑞士卷 16片', shop: '山姆会员商店', desc: '动物奶油 · 原味 / 伯爵双拼 · 会员价', price: 59.8, kcal: 2750, orig: 79.8, cat: 'sweet', focal: '50% 58%', rating: 4.9, monthly: 8600, minutes: 42, dist: '5.2km', promo: true, deal: '会员价' },
-  { id: 'samchicken', name: '招牌美式烤鸡', shop: '山姆会员商店', desc: '约 3 斤 · 出炉即售 · 热食区排队王', price: 39.8, kcal: 2400, orig: 59.8, cat: 'grill', focal: '50% 48%', rating: 4.7, monthly: 4200, minutes: 38, dist: '5.2km', promo: true, deal: '会员价' },
-  { id: 'samdurian', name: '苏丹王榴莲千层', shop: '山姆会员商店', desc: '整只约 1kg · 榴莲果肉夹层 · 冷藏更好吃', price: 109, kcal: 3300, orig: 158, cat: 'sweet', focal: '50% 50%', rating: 4.8, monthly: 1860, minutes: 45, dist: '5.4km', promo: true, deal: '会员价' },
-  { id: 'sammochi', name: '原味麻薯面包 24个', shop: '山姆会员商店', desc: '一整盘带走 · 软糯 · 早餐下午茶都合适', price: 29.8, kcal: 2600, orig: 39.8, cat: 'dimsum', focal: '50% 48%', rating: 4.8, monthly: 5100, minutes: 40, dist: '5.1km', promo: true, deal: '会员价' },
-  { id: 'sambagel', name: '蔓越莓贝果 6个', shop: '山姆会员商店', desc: '空气炸锅复热 · 夹奶酪更好吃', price: 22.6, kcal: 1560, orig: 32.6, cat: 'snack', focal: '50% 50%', rating: 4.6, monthly: 2400, minutes: 40, dist: '5.3km', promo: false },
-  { id: 'sambean', name: '生牛乳绿豆雪糕', shop: '山姆会员商店', desc: '豆王 · 整颗绿豆 · 冰柜断货王', price: 39.8, kcal: 1100, orig: 52, cat: 'sweet', focal: '50% 52%', rating: 4.9, monthly: 9200, minutes: 36, dist: '5.0km', promo: true, deal: '断货王' },
-  { id: 'sampork', name: '三味肉松脆', shop: '山姆会员商店', desc: '原味 / 扁桃仁 / 腰果 · 大袋分享', price: 59.9, kcal: 1800, orig: 79.9, cat: 'snack', focal: '50% 50%', rating: 4.8, monthly: 3300, minutes: 38, dist: '5.2km', promo: true, deal: '会员价' },
-  { id: 'samoranges', name: '冻干脐橙巧克力', shop: '山姆会员商店', desc: '真橙片裹巧克力 · 独立小包', price: 69.8, kcal: 1600, orig: 89.8, cat: 'snack', focal: '50% 48%', rating: 4.7, monthly: 1540, minutes: 40, dist: '5.4km', promo: false },
-  { id: 'samlime', name: '小青柠汁 1.5L', shop: '山姆会员商店', desc: '大瓶家庭装 · 冰镇更顺', price: 19.8, kcal: 650, orig: 28.8, cat: 'drink', focal: '50% 42%', rating: 4.6, monthly: 6100, minutes: 35, dist: '4.8km', promo: true, deal: '会员价' },
-  { id: 'samcroissant', name: '黄油可颂 9个', shop: '山姆会员商店', desc: '复烤更香 · 烘焙区常备', price: 33.8, kcal: 2250, orig: 45.8, cat: 'dimsum', focal: '50% 48%', rating: 4.7, monthly: 2800, minutes: 40, dist: '5.1km', promo: false },
+  { id: 'samswiss', name: '原味伯爵瑞士卷 16片', shop: '夜半大仓', desc: '动物奶油 · 原味 / 伯爵双拼 · 会员价', price: 59.8, kcal: 2750, orig: 79.8, cat: 'sweet', focal: '50% 58%', rating: 4.9, monthly: 8600, minutes: 42, dist: '5.2km', promo: true, deal: '会员价' },
+  { id: 'samchicken', name: '招牌美式烤鸡', shop: '夜半大仓', desc: '约 3 斤 · 出炉即售 · 热食区排队王', price: 39.8, kcal: 2400, orig: 59.8, cat: 'grill', focal: '50% 48%', rating: 4.7, monthly: 4200, minutes: 38, dist: '5.2km', promo: true, deal: '会员价' },
+  { id: 'samdurian', name: '苏丹王榴莲千层', shop: '夜半大仓', desc: '整只约 1kg · 榴莲果肉夹层 · 冷藏更好吃', price: 109, kcal: 3300, orig: 158, cat: 'sweet', focal: '50% 50%', rating: 4.8, monthly: 1860, minutes: 45, dist: '5.4km', promo: true, deal: '会员价' },
+  { id: 'sammochi', name: '原味麻薯面包 24个', shop: '夜半大仓', desc: '一整盘带走 · 软糯 · 早餐下午茶都合适', price: 29.8, kcal: 2600, orig: 39.8, cat: 'dimsum', focal: '50% 48%', rating: 4.8, monthly: 5100, minutes: 40, dist: '5.1km', promo: true, deal: '会员价' },
+  { id: 'sambagel', name: '蔓越莓贝果 6个', shop: '夜半大仓', desc: '空气炸锅复热 · 夹奶酪更好吃', price: 22.6, kcal: 1560, orig: 32.6, cat: 'snack', focal: '50% 50%', rating: 4.6, monthly: 2400, minutes: 40, dist: '5.3km', promo: false },
+  { id: 'sambean', name: '生牛乳绿豆雪糕', shop: '夜半大仓', desc: '绵密奶味 · 整颗绿豆 · 冰柜断货王', price: 39.8, kcal: 1100, orig: 52, cat: 'sweet', focal: '50% 52%', rating: 4.9, monthly: 9200, minutes: 36, dist: '5.0km', promo: true, deal: '断货王' },
+  { id: 'sampork', name: '三味肉松脆', shop: '夜半大仓', desc: '原味 / 扁桃仁 / 腰果 · 大袋分享', price: 59.9, kcal: 1800, orig: 79.9, cat: 'snack', focal: '50% 50%', rating: 4.8, monthly: 3300, minutes: 38, dist: '5.2km', promo: true, deal: '会员价' },
+  { id: 'samoranges', name: '冻干脐橙巧克力', shop: '夜半大仓', desc: '真橙片裹巧克力 · 独立小包', price: 69.8, kcal: 1600, orig: 89.8, cat: 'snack', focal: '50% 48%', rating: 4.7, monthly: 1540, minutes: 40, dist: '5.4km', promo: false },
+  { id: 'samlime', name: '小青柠汁 1.5L', shop: '夜半大仓', desc: '大瓶家庭装 · 冰镇更顺', price: 19.8, kcal: 650, orig: 28.8, cat: 'drink', focal: '50% 42%', rating: 4.6, monthly: 6100, minutes: 35, dist: '4.8km', promo: true, deal: '会员价' },
+  { id: 'samcroissant', name: '黄油可颂 9个', shop: '夜半大仓', desc: '复烤更香 · 烘焙区常备', price: 33.8, kcal: 2250, orig: 45.8, cat: 'dimsum', focal: '50% 48%', rating: 4.7, monthly: 2800, minutes: 40, dist: '5.1km', promo: false },
 
   { id: 'dyduckpot', name: '螺蛳鸭脚煲', shop: '柳州夜煲', desc: '鸭脚软烂 · 酸笋田螺 · 直播间常客', price: 58, kcal: 950, orig: 88, cat: 'spicy', focal: '50% 52%', rating: 4.8, monthly: 62000, minutes: 32, dist: '1.4km', promo: true, deal: '直播爆款' },
-  { id: 'dyburger', name: '中国汉堡套餐', shop: '塔斯汀', desc: '香辣鸡腿堡 · 薯条可乐 · 9.9 起那套', price: 15.9, kcal: 1060, orig: 22.9, cat: 'western', focal: '50% 42%', rating: 4.5, monthly: 284000, minutes: 18, dist: '0.9km', promo: true, deal: '已售 28万' },
-  { id: 'dyice', name: '柠檬水 + 雪王冰淇淋', shop: '蜜雪冰城', desc: '少冰 · 正常糖 · 门口永远在排队', price: 8, kcal: 270, orig: 12, cat: 'drink', focal: '50% 40%', rating: 4.6, monthly: 510000, minutes: 14, dist: '0.5km', promo: true, deal: '直播爆款' },
-  { id: 'dytea', name: '伯牙绝弦', shop: '霸王茶姬', desc: '原叶鲜奶茶 · 少冰七分糖 · 标准杯', price: 16, kcal: 300, orig: 22, cat: 'drink', focal: '50% 40%', rating: 4.7, monthly: 197000, minutes: 16, dist: '0.7km', promo: true, deal: '已售 19万' },
-  { id: 'dyhotpot', name: '牛油火锅食材套餐', shop: '锅圈食汇', desc: '一人食 · 毛肚虾滑 · 回家自己煮', price: 49.9, kcal: 2100, orig: 79.9, cat: 'spicy', focal: '50% 50%', rating: 4.7, monthly: 98000, minutes: 28, dist: '1.2km', promo: true, deal: '直播爆款' },
+  { id: 'dyburger', name: '中国汉堡套餐', shop: '卷风堡铺', desc: '香辣鸡腿堡 · 薯条可乐 · 9.9 起那套', price: 15.9, kcal: 1060, orig: 22.9, cat: 'western', focal: '50% 42%', rating: 4.5, monthly: 284000, minutes: 18, dist: '0.9km', promo: true, deal: '已售 28万' },
+  { id: 'dyice', name: '柠檬水 + 香草冰淇淋', shop: '冰灯小站', desc: '少冰 · 正常糖 · 门口永远在排队', price: 8, kcal: 270, orig: 12, cat: 'drink', focal: '50% 40%', rating: 4.6, monthly: 510000, minutes: 14, dist: '0.5km', promo: true, deal: '直播爆款' },
+  { id: 'dytea', name: '茉莉鲜奶茶', shop: '夜壶茶舍', desc: '原叶鲜奶茶 · 少冰七分糖 · 标准杯', price: 16, kcal: 300, orig: 22, cat: 'drink', focal: '50% 40%', rating: 4.7, monthly: 197000, minutes: 16, dist: '0.7km', promo: true, deal: '已售 19万' },
+  { id: 'dyhotpot', name: '牛油火锅食材套餐', shop: '涮夜补给站', desc: '一人食 · 毛肚虾滑 · 回家自己煮', price: 49.9, kcal: 2100, orig: 79.9, cat: 'spicy', focal: '50% 50%', rating: 4.7, monthly: 98000, minutes: 28, dist: '1.2km', promo: true, deal: '直播爆款' },
   { id: 'dycasing', name: '脆皮淀粉肠 ×5', shop: '夜市淀粉肠', desc: '现炸 · 刷酱 · 半夜刷到就会下单', price: 12, kcal: 650, orig: 18, cat: 'snack', focal: '50% 50%', rating: 4.4, monthly: 331000, minutes: 16, dist: '0.6km', promo: true, deal: '已售 33万' },
   { id: 'dybeef', name: '酸汤肥牛米线', shop: '酸汤馆', desc: '金汤肥牛 · 宽米线 · 加一份牛肉', price: 32, kcal: 720, orig: 45, cat: 'noodles', focal: '50% 50%', rating: 4.7, monthly: 125000, minutes: 24, dist: '1.1km', promo: true, deal: '直播爆款' },
   { id: 'dyskewer', name: '炸串拼盘', shop: '路边炸串', desc: '鸡软骨年糕面筋 · 刷干料', price: 28, kcal: 1250, orig: 39, cat: 'fried', focal: '50% 52%', rating: 4.6, monthly: 220000, minutes: 20, dist: '0.8km', promo: true, deal: '已售 22万' },
-  { id: 'dyneck', name: '锁鲜装鸭脖', shop: '绝味鸭脖', desc: '微辣 · 真空锁鲜 · 追剧必备', price: 29.9, kcal: 550, orig: 42, cat: 'snack', focal: '50% 50%', rating: 4.6, monthly: 156000, minutes: 18, dist: '0.9km', promo: false },
-  { id: 'dydumpling', name: '鲜肉云吞 20只', shop: '袁记云饺', desc: '鲜肉馅 · 可煮可煎 · 一人食刚好', price: 22, kcal: 1050, orig: 32, cat: 'dimsum', focal: '50% 48%', rating: 4.7, monthly: 84000, minutes: 20, dist: '1.0km', promo: true, deal: '直播爆款' },
-  { id: 'dychop', name: '正新鸡排', shop: '正新鸡排', desc: '现炸大片 · 撒料 · 边走边吃', price: 13.9, kcal: 600, orig: 19.9, cat: 'fried', focal: '50% 46%', rating: 4.5, monthly: 412000, minutes: 16, dist: '0.7km', promo: true, deal: '已售 41万' },
-  { id: 'dyshaxian', name: '鸭腿套餐', shop: '沙县小吃', desc: '卤鸭腿 · 蒸饺 · 米饭 · 深夜还开', price: 18, kcal: 850, orig: 25, cat: 'rice', focal: '50% 50%', rating: 4.4, monthly: 173000, minutes: 18, dist: '0.6km', promo: false },
+  { id: 'dyneck', name: '锁鲜装鸭脖', shop: '夜卤鸭档', desc: '微辣 · 真空锁鲜 · 追剧必备', price: 29.9, kcal: 550, orig: 42, cat: 'snack', focal: '50% 50%', rating: 4.6, monthly: 156000, minutes: 18, dist: '0.9km', promo: false },
+  { id: 'dydumpling', name: '鲜肉云吞 20只', shop: '云角饺铺', desc: '鲜肉馅 · 可煮可煎 · 一人食刚好', price: 22, kcal: 1050, orig: 32, cat: 'dimsum', focal: '50% 48%', rating: 4.7, monthly: 84000, minutes: 20, dist: '1.0km', promo: true, deal: '直播爆款' },
+  { id: 'dychop', name: '咔嚓鸡排', shop: '咔嚓鸡排', desc: '现炸大片 · 撒料 · 边走边吃', price: 13.9, kcal: 600, orig: 19.9, cat: 'fried', focal: '50% 46%', rating: 4.5, monthly: 412000, minutes: 16, dist: '0.7km', promo: true, deal: '已售 41万' },
+  { id: 'dyshaxian', name: '鸭腿套餐', shop: '阿灯卤饭铺', desc: '卤鸭腿 · 蒸饺 · 米饭 · 深夜还开', price: 18, kcal: 850, orig: 25, cat: 'rice', focal: '50% 50%', rating: 4.4, monthly: 173000, minutes: 18, dist: '0.6km', promo: false },
   { id: 'dycold', name: '烤冷面', shop: '东北烤冷面', desc: '铁板现煎 · 甜面酱火腿肠 · 刷蛋', price: 12, kcal: 550, orig: 16, cat: 'snack', focal: '50% 50%', rating: 4.5, monthly: 119000, minutes: 17, dist: '0.8km', promo: true, deal: '直播爆款' },
-  { id: 'dyfish', name: '香辣烤鱼 一条', shop: '鱼酷', desc: '119 那条 · 豆芽宽粉 · 可微辣特辣', price: 99, kcal: 1800, orig: 139, cat: 'grill', focal: '50% 54%', rating: 4.7, monthly: 47000, minutes: 34, dist: '1.8km', promo: true, deal: '预售爆款' },
-  { id: 'dyzibo', name: '小饼 + 羊肉串', shop: '淄博烧烤', desc: '小饼卷串 · 蘸料 · 夜市那一口', price: 48, kcal: 780, orig: 68, cat: 'grill', focal: '50% 52%', rating: 4.8, monthly: 71000, minutes: 28, dist: '1.5km', promo: true, deal: '直播爆款' },
+  { id: 'dyfish', name: '香辣烤鱼 一条', shop: '起浪烤鱼', desc: '119 那条 · 豆芽宽粉 · 可微辣特辣', price: 99, kcal: 1800, orig: 139, cat: 'grill', focal: '50% 54%', rating: 4.7, monthly: 47000, minutes: 34, dist: '1.8km', promo: true, deal: '预售爆款' },
+  { id: 'dyzibo', name: '小饼 + 羊肉串', shop: '小饼夜炉', desc: '小饼卷串 · 蘸料 · 夜市那一口', price: 48, kcal: 780, orig: 68, cat: 'grill', focal: '50% 52%', rating: 4.8, monthly: 71000, minutes: 28, dist: '1.5km', promo: true, deal: '直播爆款' },
 
-  { id: 'gurut-bbq', name: '单人烤肉餐（五花 + 牛小排 + 包菜）', shop: '古鲁特', desc: '五花 · 牛小排 · 生菜包肉 · 泡菜碟', price: 59.9, kcal: 1050, orig: 89, cat: 'barbecue', focal: '50% 58%', rating: 4.8, monthly: 186000, minutes: 32, dist: '1.4km', promo: true, deal: '直播爆款' },
-  { id: 'dahanhao-bbq', name: '朝鲜族五花烤肉双人份', shop: '大叹号·朝鲜族烤肉', desc: '厚切五花 · 蒜片葱花 · 苏子叶', price: 128, kcal: 2300, orig: 168, cat: 'barbecue', focal: '50% 55%', rating: 4.8, monthly: 54000, minutes: 35, dist: '1.6km', promo: true, deal: '夜宵双人' },
-  { id: 'yinsanshun-bbq', name: '自助烤肉夜宵套餐', shop: '尹三顺自助烤肉屋', desc: '五花牛小排 · 包菜泡菜 · 蛋黄土豆', price: 69.9, kcal: 1500, orig: 138, cat: 'barbecue', focal: '50% 58%', rating: 4.7, monthly: 92000, minutes: 34, dist: '1.5km', promo: true, deal: '膨胀券' },
-  { id: 'shanzhong-seafood-frog', name: '海鲜大咖蛙蛙煲', shop: '山中无老虎·鱼蛙火锅', desc: '牛蛙腿 · 虾蟹鱿鱼 · 砂锅红油', price: 79.9, kcal: 1600, orig: 128, cat: 'frog', focal: '50% 52%', rating: 4.8, monthly: 210000, minutes: 36, dist: '1.7km', promo: true, deal: '直播爆款' },
-  { id: 'shanzhong-claw-frog', name: '凤爪蛙蛙煲', shop: '山中无老虎·鱼蛙火锅', desc: '牛蛙腿 · 卤凤爪 · 一人 / 双人', price: 59.9, kcal: 1400, orig: 89, cat: 'frog', focal: '50% 52%', rating: 4.8, monthly: 248000, minutes: 34, dist: '1.7km', promo: true, deal: '已售 24万' },
-  { id: 'beijing-kaoya', name: '北京烤鸭半只（饼丝甜面酱）', shop: '全聚德', desc: '半只切片 · 荷叶饼 · 黄瓜丝甜面酱', price: 98, kcal: 2100, orig: 138, cat: 'regional', focal: '50% 58%', rating: 4.7, monthly: 18600, minutes: 38, dist: '2.4km', promo: true, deal: '夜宵半只' },
-  { id: 'fuzhou-fishball', name: '福州鱼丸汤', shop: '同利肉燕', desc: '手打鱼丸 · 清汤紫菜 · 切开有馅', price: 26, kcal: 300, orig: 36, cat: 'regional', focal: '50% 52%', rating: 4.8, monthly: 42000, minutes: 22, dist: '1.2km', promo: true, deal: '地方菜热榜' },
-  { id: 'dongpo-pork', name: '东坡肉盖饭', shop: '楼外楼', desc: '两块东坡肉 · 青菜米饭 · 外卖盒', price: 42, kcal: 920, orig: 58, cat: 'regional', focal: '50% 52%', rating: 4.7, monthly: 15800, minutes: 28, dist: '1.8km', promo: false },
-  { id: 'xiaoguo-shengjian', name: '鲜肉生煎 8 只', shop: '小郭生煎', desc: '铁板焦底 · 芝麻葱花 · 一口汤汁', price: 22, kcal: 590, orig: 32, cat: 'shengjian', focal: '50% 52%', rating: 4.7, monthly: 86000, minutes: 20, dist: '0.9km', promo: true, deal: '烟火榜' },
+  { id: 'gurut-bbq', name: '单人烤肉餐（五花 + 牛小排 + 包菜）', shop: '炭火小站', desc: '五花 · 牛小排 · 生菜包肉 · 泡菜碟', price: 59.9, kcal: 1050, orig: 89, cat: 'barbecue', focal: '50% 58%', rating: 4.8, monthly: 186000, minutes: 32, dist: '1.4km', promo: true, deal: '直播爆款' },
+  { id: 'dahanhao-bbq', name: '朝鲜族五花烤肉双人份', shop: '长夜炭屋', desc: '厚切五花 · 蒜片葱花 · 苏子叶', price: 128, kcal: 2300, orig: 168, cat: 'barbecue', focal: '50% 55%', rating: 4.8, monthly: 54000, minutes: 35, dist: '1.6km', promo: true, deal: '夜宵双人' },
+  { id: 'yinsanshun-bbq', name: '自助烤肉夜宵套餐', shop: '烤肉放映厅', desc: '五花牛小排 · 包菜泡菜 · 蛋黄土豆', price: 69.9, kcal: 1500, orig: 138, cat: 'barbecue', focal: '50% 58%', rating: 4.7, monthly: 92000, minutes: 34, dist: '1.5km', promo: true, deal: '膨胀券' },
+  { id: 'shanzhong-seafood-frog', name: '海鲜大咖蛙蛙煲', shop: '蛙声夜煲', desc: '牛蛙腿 · 虾蟹鱿鱼 · 砂锅红油', price: 79.9, kcal: 1600, orig: 128, cat: 'frog', focal: '50% 52%', rating: 4.8, monthly: 210000, minutes: 36, dist: '1.7km', promo: true, deal: '直播爆款' },
+  { id: 'shanzhong-claw-frog', name: '凤爪蛙蛙煲', shop: '蛙声夜煲', desc: '牛蛙腿 · 卤凤爪 · 一人 / 双人', price: 59.9, kcal: 1400, orig: 89, cat: 'frog', focal: '50% 52%', rating: 4.8, monthly: 248000, minutes: 34, dist: '1.7km', promo: true, deal: '已售 24万' },
+  { id: 'beijing-kaoya', name: '北京烤鸭半只（饼丝甜面酱）', shop: '鸭炉胡同', desc: '半只切片 · 荷叶饼 · 黄瓜丝甜面酱', price: 98, kcal: 2100, orig: 138, cat: 'regional', focal: '50% 58%', rating: 4.7, monthly: 18600, minutes: 38, dist: '2.4km', promo: true, deal: '夜宵半只' },
+  { id: 'fuzhou-fishball', name: '福州鱼丸汤', shop: '榕城丸铺', desc: '手打鱼丸 · 清汤紫菜 · 切开有馅', price: 26, kcal: 300, orig: 36, cat: 'regional', focal: '50% 52%', rating: 4.8, monthly: 42000, minutes: 22, dist: '1.2km', promo: true, deal: '地方菜热榜' },
+  { id: 'dongpo-pork', name: '东坡肉盖饭', shop: '湖边焖饭铺', desc: '两块东坡肉 · 青菜米饭 · 外卖盒', price: 42, kcal: 920, orig: 58, cat: 'regional', focal: '50% 52%', rating: 4.7, monthly: 15800, minutes: 28, dist: '1.8km', promo: false },
+  { id: 'xiaoguo-shengjian', name: '鲜肉生煎 8 只', shop: '锅底见生煎', desc: '铁板焦底 · 芝麻葱花 · 一口汤汁', price: 22, kcal: 590, orig: 32, cat: 'shengjian', focal: '50% 52%', rating: 4.7, monthly: 86000, minutes: 20, dist: '0.9km', promo: true, deal: '烟火榜' },
   { id: 'pork-guotie', name: '鲜肉锅贴 12 只', shop: '夜市锅贴', desc: '焦底鲜肉 · 红油醋碟 · 12 只一盘', price: 19.9, kcal: 770, orig: 28, cat: 'shengjian', focal: '50% 55%', rating: 4.6, monthly: 64000, minutes: 18, dist: '0.8km', promo: true, deal: '夜宵一人食' },
-  { id: 'ziyan-chicken', name: '卤味套餐（鸡 + 凉菜）', shop: '紫燕百味鸡', desc: '卤鸡腿翅 · 拍黄瓜花生菠菜', price: 37, kcal: 750, orig: 58, cat: 'luwei', focal: '50% 58%', rating: 4.8, monthly: 174000, minutes: 22, dist: '1.0km', promo: true, deal: '37 元套餐' },
-  { id: 'ziyan-liangcai', name: '夫妻肺片 / 口水鸡拼盘', shop: '紫燕百味鸡', desc: '肺片 · 口水鸡 · 花生碎花椒', price: 42, kcal: 850, orig: 62, cat: 'luwei', focal: '50% 55%', rating: 4.7, monthly: 98000, minutes: 20, dist: '1.0km', promo: true, deal: '直播爆款' },
+  { id: 'ziyan-chicken', name: '卤味套餐（鸡 + 凉菜）', shop: '卤灯小馆', desc: '卤鸡腿翅 · 拍黄瓜花生菠菜', price: 37, kcal: 750, orig: 58, cat: 'luwei', focal: '50% 58%', rating: 4.8, monthly: 174000, minutes: 22, dist: '1.0km', promo: true, deal: '37 元套餐' },
+  { id: 'ziyan-liangcai', name: '夫妻肺片 / 口水鸡拼盘', shop: '卤灯小馆', desc: '肺片 · 口水鸡 · 花生碎花椒', price: 42, kcal: 850, orig: 62, cat: 'luwei', focal: '50% 55%', rating: 4.7, monthly: 98000, minutes: 20, dist: '1.0km', promo: true, deal: '直播爆款' },
 ];
 items.forEach(x => { x.img = img(x.id); });
 
@@ -150,6 +150,8 @@ const state = {
   moods: readStore('meidian-moods', []),
   wanted: readStore('meidian-wanted', []),
   hasRevealed: localStorage.getItem('meidian-revealed') === '1',
+  category: '',
+  categoryScroll: 0,
   playlist: [],
   seenRound: new Set(),
   round: 0,
@@ -184,21 +186,25 @@ function shuffle(arr) {
 }
 
 function byId(id) { return items.find(x => x.id === id); }
+function itemName(item, fallback = '订单') {
+  return byId(item?.id)?.name || item?.name || fallback;
+}
 
 const OPENERS = ['mala', 'bbq', 'fried'];
 function nextItemId() {
-  if (!state.playlist.length) {
+  if (!state.category && !state.playlist.length) {
     const id = pick(OPENERS);
     state.seenRound.add(id);
     return id;
   }
-  let pool = items.filter(x => !state.seenRound.has(x.id));
+  const catalog = state.category ? items.filter(x => x.cat === state.category) : items;
+  let pool = catalog.filter(x => !state.seenRound.has(x.id));
   if (!pool.length) {
     state.seenRound.clear();
     state.round++;
     const last = state.playlist[state.playlist.length - 1];
-    pool = items.filter(x => x.id !== last);
-    if (!pool.length) pool = [...items];
+    pool = catalog.filter(x => x.id !== last);
+    if (!pool.length) pool = catalog;
   }
   const id = pick(pool).id;
   state.seenRound.add(id);
@@ -228,7 +234,23 @@ function save() {
 }
 
 function cartCount() { return state.cart.reduce((s, x) => s + x.qty, 0); }
-function cartTotal() { return state.cart.reduce((s, x) => s + x.price * x.qty, 0); }
+function linePricing(x) {
+  const unit = Math.round(x.price * 100);
+  const original = Math.round((x.orig ?? x.price) * 100) * x.qty;
+  const halfPrice = byId(x.id)?.secondHalfPrice ? Math.floor(x.qty / 2) * Math.round(unit / 2) : 0;
+  return { original, payable: unit * x.qty - halfPrice, halfPrice };
+}
+
+function basketPricing(list) {
+  let payable = 0, original = 0, halfPrice = 0;
+  for (const x of list) {
+    const row = linePricing(x);
+    payable += row.payable;
+    original += row.original;
+    halfPrice += row.halfPrice;
+  }
+  return { total: payable / 100, promo: (original - payable) / 100, halfPrice: halfPrice / 100 };
+}
 
 function orderAmount(o) { return o.orderAmount ?? o.total ?? 0; }
 const KEPT_LEVELS = [
@@ -327,23 +349,24 @@ async function makeShareCard(o, ledger) {
   const jog = kcal ? Math.max(1, Math.round(kcal / JOG_KCAL_PER_MIN)) : 0;
 
   fill(0, 0, 1080, 1440, PAPER);
-  text('美点 → 没点', 72, 110, 34);
-  text('没点战报', 72, 226, 88, NIGHT, 800);
-  fill(72, 282, 936, 430, NIGHT);
+  text('美点 → 没点', 72, 82, 34);
+  text('没点战报', 72, 190, 88, NIGHT, 800);
+  const photoY = 226, photoW = 936, photoH = 520;
+  fill(72, photoY, photoW, photoH, NIGHT);
   if (photo) {
-    const scale = Math.max(936 / photo.naturalWidth, 430 / photo.naturalHeight);
-    const w = 936 / scale, h = 430 / scale;
-    ctx.drawImage(photo, (photo.naturalWidth - w) / 2, (photo.naturalHeight - h) / 2,
-      w, h, 72, 282, 936, 430);
+    const [fx, fy] = (byId(dish.id)?.focal || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
+    const scale = Math.max(photoW / photo.naturalWidth, photoH / photo.naturalHeight);
+    const w = photoW / scale, h = photoH / scale;
+    ctx.drawImage(photo, (photo.naturalWidth - w) * fx, (photo.naturalHeight - h) * fy,
+      w, h, 72, photoY, photoW, photoH);
   } else {
-    text('门口什么也没有。', 120, 515, 58, PAPER);
+    text('门口什么也没有。', 120, 505, 58, PAPER);
   }
-  text('模拟订单', 72, 778, 27);
-  const orderName = (dish?.name || '夜宵') + (dish?.qty > 1 ? ` ×${dish.qty}` : '') +
-    (o.items?.length > 1 ? ` 等 ${o.items.length} 种` : '');
-  text(orderName, 72, 834, 42, NIGHT, 700, 685);
+  text(o.items?.length > 1 ? `模拟订单 · 共 ${o.items.length} 种` : '模拟订单', 72, 797, 27);
+  const orderName = itemName(dish, '夜宵') + (dish?.qty > 1 ? ` ×${dish.qty}` : '');
+  text(orderName, 72, 850, 42, NIGHT, 700, 685);
   ctx.textAlign = 'right';
-  text(money(orderAmount(o)), 1008, 834, 42, NIGHT, 700, 230);
+  text(money(orderAmount(o)), 1008, 850, 42, NIGHT, 700, 230);
   ctx.textAlign = 'left';
   fill(72, 872, 936, 2, '#bbb6ad');
   text('实际支付', 72, 938, 32);
@@ -423,7 +446,8 @@ const CAT_LABEL = {
   barbecue: '烤肉', frog: '牛蛙', regional: '地方菜', shengjian: '生煎', luwei: '卤味',
 };
 
-function orderEtaMinutes(list, total) {
+function orderEtaMinutes(list, total, fastDelivery) {
+  if (fastDelivery) return 1;
   const base = Math.max(...list.map(x => +x.minutes || 20));
   const jitter = Math.round(Math.random() * 4 - 2);
   const bump = total >= 100 ? 10 : total >= 60 ? 4 : 0;
@@ -481,7 +505,7 @@ function orderEtaOrig(o) {
   return o.etaMsOrig || o.etaMs || (o.eta || 0) * 60 * 1000;
 }
 function maybeApplyDelay(o) {
-  if (!o || o.done || o.delayTried) return false;
+  if (!o || o.done || o.delayTried || o.fastDelivery) return false;
   const orig = orderEtaOrig(o);
   const elapsed = Date.now() - (o.startedAt || 0);
   if (elapsed <= orig * 0.2) return false;
@@ -566,7 +590,7 @@ function rememberWanted(o, lasting = false) {
   const prev = state.wanted.find(w => w.orderId === o.id);
   const entry = {
     orderId: o.id,
-    items: (o.items || []).map(x => ({ id: x.id, name: x.name, cat: x.cat, price: x.price })),
+    items: (o.items || []).map(x => ({ id: x.id, name: itemName(x), cat: x.cat, price: x.price })),
     amount: orderAmount(o),
     at: prev?.at || new Date().toISOString(),
     lasting: lasting || !!prev?.lasting,
@@ -584,26 +608,27 @@ function pendingFollowUp() {
 }
 
 function hourBand(h) {
-  if (h >= 23 || h < 2) return '凌晨 0–2 点';
+  if (h < 2) return '凌晨 0–2 点';
   if (h < 5) return '凌晨 2–5 点';
   if (h < 11) return '上午';
   if (h < 17) return '下午';
   if (h < 21) return '晚上';
-  return '夜里 21–23 点';
+  return '夜里 21–24 点';
 }
 
 function archiveSentences({ kept, count }) {
   const lines = [];
   const moods = state.moods || [];
-  if (moods.length) {
-    const buckets = {};
-    moods.forEach(m => {
-      const b = hourBand(m.hour);
-      buckets[b] = (buckets[b] || 0) + 1;
-    });
-    const peak = Object.entries(buckets).sort((a, b) => b[1] - a[1])[0];
-    if (peak) lines.push(`你最常在${peak[0]}开这些单。`);
+  const buckets = {};
+  for (const o of state.orders) {
+    if (!o.done) continue;
+    const hour = new Date(o.time).getHours();
+    if (Number.isNaN(hour)) continue;
+    const band = hourBand(hour);
+    buckets[band] = (buckets[band] || 0) + 1;
   }
+  const peak = Object.entries(buckets).sort((a, b) => b[1] - a[1])[0];
+  if (peak) lines.push(`你最常在${peak[0]}开这些单。`);
   const withMins = moods.filter(m => m.minutes != null);
   if (withMins.length >= 2) {
     const passed = withMins.filter(m => m.mood === 'passed').length;
@@ -665,15 +690,26 @@ function islandHTML() {
 
 function topbar() {
   const brand = state.hasRevealed ? '没<em>点</em>' : '美<em>点</em>';
+  const island = state.page === 'feed' ? islandHTML() : '';
   return `<div class="topbar">
-    <div class="brand">${brand}</div>
-    ${state.page === 'feed' ? islandHTML() : ''}
-    <div class="tabs">
-      <button data-page="feed" class="${state.page === 'feed' ? 'on' : ''}">推荐</button>
-      <button data-page="orders" class="${state.page === 'orders' ? 'on' : ''}">订单</button>
-      ${state.hasRevealed ? `<button data-page="archive" class="${state.page === 'archive' ? 'on' : ''}">档案</button>` : ''}
+    <div class="topbar-main">
+      <div class="brand">${brand}</div>
+      <div class="tabs">
+        <button data-page="feed" class="${state.page === 'feed' ? 'on' : ''}">推荐</button>
+        <button data-page="orders" class="${state.page === 'orders' ? 'on' : ''}">订单</button>
+        ${state.hasRevealed ? `<button data-page="archive" class="${state.page === 'archive' ? 'on' : ''}">档案</button>` : ''}
+      </div>
     </div>
+    ${island ? `<div class="tracking-row">${island}</div>` : ''}
+    ${state.page === 'feed' ? categoryChips() : ''}
   </div>`;
+}
+
+function categoryChips() {
+  const options = [['', '全部'], ...Object.entries(CAT_LABEL)];
+  return `<nav class="category-chips" aria-label="菜品分类">${options.map(([cat, label]) =>
+    `<button type="button" data-category="${cat}" aria-pressed="${state.category === cat}">${label}</button>`
+  ).join('')}</nav>`;
 }
 
 function itemMeta(item) {
@@ -688,7 +724,7 @@ function slideHTML(item, idx) {
       onload="this.classList.add('ready')" onerror="this.classList.add('err')">
     <div class="veil"></div>
     ${idx === 0 ? '<div class="hint-swipe" id="swipeHint">上滑看更多</div>' : ''}
-    <div class="slide-body ${state.cart.length ? 'lift' : ''}">
+    <div class="slide-body">
       <div class="shop"><span class="live"></span>${item.shop} · ${item.minutes}分钟</div>
       <h2 class="name">${item.name}</h2>
       <p class="desc">${item.desc}</p>
@@ -713,8 +749,8 @@ function cartBarHTML() {
   const last = state.cart[state.cart.length - 1];
   const n = cartCount();
   return `<div class="cartbar" id="cartbar">
-    <img src="${last.img}" alt="${last.name}">
-    <div class="sum">${money(cartTotal())}<small>${n} 件 · 去结算</small></div>
+    <img src="${last.img}" alt="${itemName(last)}">
+    <div class="sum">${money(basketPricing(state.cart).total)}<small>${n} 件 · 去结算</small></div>
     <button type="button" id="openCart">去结算</button>
   </div>`;
 }
@@ -771,7 +807,7 @@ function observeFeed() {
   let t = 0;
   feed.onscroll = () => {
     clearTimeout(t);
-    t = setTimeout(onFeedSnap, 80);
+    t = setTimeout(() => { if (feed.isConnected) onFeedSnap(); }, 80);
   };
 }
 
@@ -784,50 +820,50 @@ function updateSlideLazy() {
 
 function onFeedSnap() {
   const feed = $('#feed');
-  if (!feed || state._snapping) return;
+  if (!feed) return;
   const h = feed.clientHeight || 1;
   const vis = Math.round(feed.scrollTop / h);
-  const start = Math.max(0, state.logical - HALF);
+  const start = Number(feed.firstElementChild?.dataset.idx ?? 0);
   const next = start + vis;
   if (next !== state.logical) {
     state.logical = Math.max(0, next);
     ensureAhead();
-    if (vis <= 1 || vis >= WINDOW - 2) paintFeedWindow();
+    if ((vis <= 1 || vis >= WINDOW - 2) && Math.max(0, next - HALF) !== start) paintFeedWindow();
     else updateSlideLazy();
   }
 }
 
-function paintFeedWindow() {
+function feedWindow(start) {
   ensureAhead();
-  const feed = $('#feed');
-  if (!feed) return;
-  const start = Math.max(0, state.logical - HALF);
-  const slice = [];
-  for (let i = start; i < start + WINDOW; i++) {
-    ensureAhead();
-    const id = state.playlist[i];
-    if (!id) continue;
-    slice.push({ item: byId(id), idx: i });
-  }
-  const h = feed.clientHeight;
-  state._snapping = true;
-  feed.innerHTML = slice.map(s => slideHTML(s.item, s.idx)).join('');
-  bindFeedBtns();
-  observeFeed();
-  feed.scrollTop = (state.logical - start) * h;
-  requestAnimationFrame(() => { state._snapping = false; });
+  return state.playlist.slice(start, start + WINDOW).map((id, i) => slideHTML(byId(id), start + i)).join('');
 }
 
-function feedPage() {
-  ensureAhead();
+function paintFeedWindow() {
+  const feed = $('#feed');
   const start = Math.max(0, state.logical - HALF);
-  const slice = [];
-  for (let i = start; i < start + WINDOW; i++) {
-    ensureAhead();
-    const id = state.playlist[i];
-    if (id) slice.push({ item: byId(id), idx: i });
-  }
-  return `${topbar()}<div class="feed" id="feed">${slice.map(s => slideHTML(s.item, s.idx)).join('')}</div>${cartBarHTML()}`;
+  clearDwell();
+  feed.onscroll = null;
+  feed.innerHTML = feedWindow(start);
+  feed.scrollTop = (state.logical - start) * feed.clientHeight;
+  bindFeedBtns();
+  observeFeed();
+}
+
+function bindFeedCategories() {
+  const chips = $('.category-chips');
+  chips.scrollLeft = state.categoryScroll;
+  chips.onscroll = () => { state.categoryScroll = chips.scrollLeft; };
+  $$('[data-category]').forEach(b => b.onclick = () => {
+    const category = b.dataset.category;
+    if (category === state.category) return;
+    state.category = category;
+    state.playlist = [];
+    state.seenRound.clear();
+    state.shownCta.clear();
+    state.logical = 0;
+    $$('[data-category]').forEach(chip => chip.setAttribute('aria-pressed', String(chip === b)));
+    paintFeedWindow();
+  });
 }
 
 function ordersPage() {
@@ -850,13 +886,14 @@ function ordersPage() {
       const status = o.done ? '已送达' : '配送中';
       return `<div class="order-card">
         <div class="topline">
-          <b>${o.items[0]?.name || '订单'}${o.items.length > 1 ? ` 等${o.items.length}件` : ''}</b>
+          <b>${itemName(o.items[0])}${o.items.length > 1 ? ` 等${o.items.length}件` : ''}</b>
           <b>${money(amt)}</b>
         </div>
         <div class="tiny" style="margin-top:7px">
           ${new Date(o.time).toLocaleString('zh-CN')} · ${status}
           ${state.hasRevealed ? ` · 模拟 ${money(amt)} · 实际支付 ¥0` : ''}
         </div>
+        ${!o.done ? `<button class="track-order" data-track="${o.id}" type="button">查看配送</button>` : ''}
       </div>`;
     }).join('') : `<div class="empty"><b>暂无订单</b>上滑挑点好吃的吧</div>`}
     </div>
@@ -875,8 +912,8 @@ function addToCart(id) {
   refreshCartBar();
 }
 
-function bindSheet(overlay) {
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+function bindSheet(overlay, close = () => overlay.remove()) {
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
   const sheet = overlay.querySelector('.sheet');
   if (!sheet) return;
   const ac = new AbortController();
@@ -903,7 +940,7 @@ function bindSheet(overlay) {
     sheet.style.transition = 'transform .28s cubic-bezier(.2,.9,.2,1)';
     if (dy > 110 || vel > 0.55) {
       sheet.style.transform = 'translateY(110%)';
-      setTimeout(() => overlay.remove(), 260);
+      setTimeout(() => { if (overlay.isConnected) close(); }, 260);
     } else {
       sheet.style.transform = 'translateY(0)';
     }
@@ -922,10 +959,9 @@ function bindSheet(overlay) {
 
 function openCart() {
   if (!state.cart.length) { showToast('购物车还是空的'); return; }
+  $('#toast-host').replaceChildren();
   $('#overlay')?.remove();
-  const total = cartTotal();
-  const orig = state.cart.reduce((s, x) => s + x.orig * x.qty, 0);
-  const promo = +(orig - total).toFixed(1);
+  const { total, promo } = basketPricing(state.cart);
   document.body.insertAdjacentHTML('beforeend', `
     <div class="overlay" id="overlay">
       <section class="sheet">
@@ -942,8 +978,8 @@ function openCart() {
               </div>`
             : '';
           return `<div class="cart-row">
-            <img src="${x.img}" alt="${x.name}" loading="lazy">
-            <div class="meta"><b>${x.name}</b><span>${money(x.price)}</span>${age}</div>
+            <img src="${x.img}" alt="${itemName(x)}" loading="lazy">
+            <div class="meta"><b>${itemName(x)}</b><span>${money(x.price)}${linePricing(x).halfPrice ? ' · 第二杯半价' : ''}</span>${age}</div>
             <div class="cart-qty">
               <button type="button" data-dec="${x.id}">−</button>
               <b>${x.qty}</b>
@@ -1000,9 +1036,7 @@ function openCheckout(presetId) {
     if (x) list = [{ ...x, qty: 1 }];
   }
   if (!list.length) return;
-  const total = list.reduce((s, x) => s + x.price * x.qty, 0);
-  const orig = list.reduce((s, x) => s + x.orig * x.qty, 0);
-  const promo = +(orig - total).toFixed(1);
+  const { total, promo, halfPrice } = basketPricing(list);
   document.body.insertAdjacentHTML('beforeend', `
     <div class="overlay" id="overlay">
       <section class="sheet">
@@ -1010,23 +1044,35 @@ function openCheckout(presetId) {
         <h3>确认订单</h3>
         <div class="sub">请核对商品与配送信息</div>
         <div class="address"><b>送到 · 家门口</b><span class="tiny">备注：放门口，勿敲门</span></div>
-        ${list.map(x => `<div class="lineitem"><span>${x.name} × ${x.qty}</span><b>${money((x.orig ?? x.price) * x.qty)}</b></div>`).join('')}
+        ${list.map(x => `<div class="lineitem"><span>${itemName(x)} × ${x.qty}</span><b>${money(linePricing(x).original / 100)}</b></div>`).join('')}
+        <fieldset class="delivery-choice">
+          <legend>配送方式</legend>
+          <label><input type="radio" name="deliverySpeed" value="normal" checked>标准配送</label>
+          <label><input type="radio" name="deliverySpeed" value="fast">极速达 · 约 1 分钟</label>
+        </fieldset>
         <div class="lineitem"><span>配送费</span><span style="color:var(--good)">已减免</span></div>
-        ${promo ? `<div class="lineitem"><span>优惠</span><span style="color:var(--accent)">−${money(promo)}</span></div>` : ''}
+        ${promo > halfPrice ? `<div class="lineitem"><span>优惠</span><span style="color:var(--accent)">−${money(promo - halfPrice)}</span></div>` : ''}
+        ${halfPrice ? `<div class="lineitem"><span>第二杯半价</span><span style="color:var(--accent)">−${money(halfPrice)}</span></div>` : ''}
         <div class="lineitem"><b>实付</b><b style="color:var(--accent);font-size:18px">${money(total)}</b></div>
         <button class="primary" id="pay">确认支付 · ${money(total)}</button>
         <button class="ghost" id="close">取消</button>
       </section>
     </div>`);
-  bindSheet($('#overlay'));
-  $('#close').onclick = () => $('#overlay').remove();
+  const overlay = $('#overlay');
+  const close = () => {
+    overlay.remove();
+    if (!presetId) openCart();
+  };
+  bindSheet(overlay, close);
+  $('#close').onclick = close;
   $('#pay').onclick = () => {
-    $('#overlay').remove();
-    showPaySuccess(list, total, promo, !presetId);
+    const fastDelivery = overlay.querySelector('[name="deliverySpeed"]:checked').value === 'fast';
+    overlay.remove();
+    showPaySuccess(list, total, promo, !presetId, fastDelivery);
   };
 }
 
-function showPaySuccess(list, total, promo, clearCart = true) {
+function showPaySuccess(list, total, promo, clearCart, fastDelivery) {
   document.body.insertAdjacentHTML('beforeend', `
     <div class="overlay" id="overlay">
       <section class="sheet">
@@ -1041,12 +1087,12 @@ function showPaySuccess(list, total, promo, clearCart = true) {
       </section>
     </div>`);
   vibrate(24);
-  const etaMin = orderEtaMinutes(list, total);
+  const etaMin = orderEtaMinutes(list, total, fastDelivery);
   const order = {
     id: Date.now(),
     time: new Date().toISOString(),
     items: list.map(x => ({
-      id: x.id, name: x.name, price: x.price, qty: x.qty, orig: x.orig, cat: x.cat,
+      id: x.id, name: itemName(x), price: x.price, qty: x.qty, orig: x.orig, cat: byId(x.id)?.cat ?? x.cat,
       kcal: byId(x.id)?.kcal,
       minutes: x.minutes || byId(x.id)?.minutes,
     })),
@@ -1057,6 +1103,7 @@ function showPaySuccess(list, total, promo, clearCart = true) {
     total,
     saved: promo,
     driver: pick(DRIVERS),
+    fastDelivery,
     eta: etaMin,
     etaMs: etaMin * 60 * 1000,
     etaMsOrig: etaMin * 60 * 1000,
@@ -1068,7 +1115,7 @@ function showPaySuccess(list, total, promo, clearCart = true) {
     delayTried: false,
     notified: false,
   };
-  ensureNotifyPermission();
+  if (state.hasRevealed) ensureNotifyPermission();
   const goTrack = () => {
     if (clearCart) state.cart = [];
     state.orders.unshift(order);
@@ -1151,18 +1198,24 @@ function renderOrder(o) {
     startReveal(o);
     return;
   }
-  $('#app').innerHTML = `${topbar()}<div class="page">
+  $('#app').innerHTML = `${topbar()}<div class="page delivery-page">
     <div class="order-head">
-      <h2 id="headTitle">${o.done ? '订单已送达' : '骑手配送中'}</h2>
-      <p id="statusText">商家正在出餐</p>
-      <div class="eta-pill" id="etaBox">${o.done ? '已送达' : `预计 <b id="etaMin">${Math.max(1, Math.ceil(etaLeft(o) / 60000))}</b> 分钟送达`}</div>
+      <h2 id="headTitle">${o.done ? '订单已送达' : o.fastDelivery ? '极速达' : '订单配送'}</h2>
+      <div class="order-status">
+        <p id="statusText" role="status">商家正在出餐</p>
+        ${o.done ? '' : `<div class="eta-pill" id="etaBox">预计 <b id="etaMin">${Math.max(1, Math.ceil(etaLeft(o) / 60000))}</b> 分钟送达</div>`}
+      </div>
     </div>
     <div class="driver-row">
       <img src="${o.driver.avatar}" alt="${o.driver.name}">
       <div class="driver-info">
         <b>${o.driver.name}</b>
         <span>${o.driver.plate}</span>
-        <div id="chat"></div>
+        <div class="bubble" id="chat" role="log" hidden></div>
+        <details class="chat-history" id="chatHistory" hidden>
+          <summary>之前的消息</summary>
+          <div id="chatHistoryMessages"></div>
+        </details>
       </div>
     </div>
     <div class="map" id="mapView"><div class="map-stage" id="mapStage">${mapSVG()}</div></div>
@@ -1180,7 +1233,15 @@ function renderOrder(o) {
 function addChat(text) {
   const chat = $('#chat');
   if (!chat) return;
-  chat.insertAdjacentHTML('beforeend', `<div class="bubble">${text}</div>`);
+  if (!chat.hidden) {
+    const msg = document.createElement('div');
+    msg.className = 'bubble';
+    msg.textContent = chat.textContent;
+    $('#chatHistoryMessages').append(msg);
+    $('#chatHistory').hidden = false;
+  }
+  chat.textContent = text;
+  chat.hidden = false;
 }
 
 function paintSteps(o, idx) {
@@ -1295,6 +1356,7 @@ function moodBlock() {
       <button class="primary" id="primaryCta" type="button"></button>
       <button class="ghost" id="keepBrowse" type="button">继续逛逛</button>
     </div>
+    <button class="ghost" id="skipMood" type="button">跳过</button>
     <button class="ghost share-trigger" id="revealShare" type="button">生成战报</button>
   </div>`;
 }
@@ -1314,7 +1376,6 @@ function bindRevealActions(o, amt) {
     state.moods.push({
       orderId: o.id,
       mood: b.dataset.mood,
-      hour: new Date().getHours(),
       cats: (o.items || []).map(x => x.cat),
       minutes: mins,
       amount: amt,
@@ -1323,11 +1384,14 @@ function bindRevealActions(o, amt) {
     o.mood = b.dataset.mood;
     o.revealed = true;
     state.hasRevealed = true;
-    if (b.dataset.mood === 'still') {
+    if (o.mood === 'still') {
       rememberWanted(o);
-      o.followUpAt = Date.now() + DAY_MS;
+    } else {
+      delete o.stillWanted;
+      state.wanted = state.wanted.filter(w => w.orderId !== o.id || w.lasting);
     }
-    if (b.dataset.mood === 'unsure') o.followUpAt = Date.now() + DAY_MS;
+    if (o.mood === 'passed') delete o.followUpAt;
+    else o.followUpAt = Date.now() + DAY_MS;
     save();
     setBrandChrome();
     const note = $('#rNote');
@@ -1343,6 +1407,7 @@ function bindRevealActions(o, amt) {
     const cta = $('#primaryCta');
     if (cta) cta.textContent = MOOD_CTA[b.dataset.mood] || '那就到这里';
     $('#revealExit').hidden = false;
+    $('#skipMood').hidden = true;
   });
   $('#primaryCta').onclick = () => {
     const mood = o.mood;
@@ -1350,6 +1415,7 @@ function bindRevealActions(o, amt) {
     finishReveal(o, mood === 'unsure' ? 'feed' : 'orders');
   };
   $('#keepBrowse').onclick = () => finishReveal(o, 'feed');
+  $('#skipMood').onclick = () => finishReveal(o, 'feed');
 }
 
 function finishReveal(o, page) {
@@ -1388,7 +1454,7 @@ function startFollowUp(o) {
   state.page = 'followup';
   state._followUp = o;
   setRevealChrome(true);
-  const name = o.items?.[0]?.name || '那一单';
+  const name = itemName(o.items?.[0], '那一单');
   $('#app').innerHTML = `<div class="reveal-screen paper" id="revealScreen">
     <p class="reveal-line on" id="r1">隔了一天。</p>
     <p class="reveal-line on" id="r2">${name}</p>
@@ -1399,10 +1465,11 @@ function startFollowUp(o) {
         <button type="button" data-fu="passed">好像过去了</button>
       </div>
     </div>
+    <button class="ghost" type="button" data-fu="skip">跳过</button>
   </div>`;
   $$('[data-fu]').forEach(b => b.onclick = () => {
     o.followUpDone = true;
-    o.followUpMood = b.dataset.fu;
+    if (b.dataset.fu !== 'skip') o.followUpMood = b.dataset.fu;
     if (b.dataset.fu === 'still') rememberWanted(o, true);
     save();
     const next = pendingFollowUp();
@@ -1421,7 +1488,7 @@ function archivePage(ledger) {
       <div class="label">省钱账本</div>
       <div class="num">${money(ledger.kept)}</div>
       ${ledgerDetails(ledger)}
-      ${ledger.latest ? '<button class="ghost share-trigger" id="archiveShare" type="button">生成战报</button>' : ''}
+      ${ledger.latest ? '<button class="primary share-trigger" id="archiveShare" type="button">生成战报</button>' : ''}
     </div>
     <div class="archive">${archiveSentences(ledger).map(s => `<p>${s}</p>`).join('')}</div>
   </div>`;
@@ -1521,7 +1588,6 @@ function clearDwell() {
 function refreshCartBar() {
   const old = $('#cartbar');
   if (old) old.remove();
-  $$('.slide-body').forEach(el => el.classList.toggle('lift', !!state.cart.length));
   if (state.page !== 'feed' || !state.cart.length) return;
   $('#app')?.insertAdjacentHTML('beforeend', cartBarHTML());
   $('#openCart') && ($('#openCart').onclick = openCart);
@@ -1582,6 +1648,10 @@ function render() {
   if (state.page === 'orders') {
     app.innerHTML = ordersPage();
     bindTop();
+    $$('[data-track]').forEach(b => b.onclick = () => {
+      const order = state.orders.find(o => String(o.id) === b.dataset.track);
+      if (order) renderOrder(order);
+    });
     return;
   }
   if (state.page === 'archive') {
@@ -1604,10 +1674,10 @@ function render() {
     return;
   }
   state.page = 'feed';
-  app.innerHTML = feedPage();
+  app.innerHTML = `${topbar()}<div class="feed" id="feed"></div>`;
   bindTop();
-  bindFeedBtns();
-  observeFeed();
+  bindFeedCategories();
+  paintFeedWindow();
   refreshCartBar();
   maybeInstallHint();
   tickIsland();
