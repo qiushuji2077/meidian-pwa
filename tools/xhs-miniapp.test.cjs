@@ -30,17 +30,37 @@ const ledger=L.ledger([current,{...current,revealed:false},old],april);
 assert.deepEqual([ledger.kept,ledger.month,ledger.days,ledger.count,ledger.kcal,ledger.title],[250,150,2,2,1880,'深夜守门员']);
 assert.equal(L.ledger([current,{...current}],april).days,1);
 assert.match(L.archiveLines([current,old],ledger)[0],/夜里 21–24 点/);
+assert.deepEqual(L.archiveLines([],empty),['还没有足够的记录。过几单再看。']);
+const moodOrders=[{...current,mood:1,moodMinutes:1},{...old,mood:0,moodMinutes:11,lasting:true,followedAt:+april}];
+assert.deepEqual(L.archiveLines(moodOrders,ledger,{drink:5000,grill:3001},april),[
+  '你最常在夜里 21–24 点开这些单。','下单大约 6 分钟后，2 次里有 1 次好像过去了。',
+  '你在「饮料」上停得最久。','这个月，有 1 件过了一夜还想要。','留下 ¥250 · 2 笔。'
+]);
+assert.equal(L.ledger([{...current,revealed:false,done:true}],april).count,1);
 const f=L.fact(current,'',()=>0);
 assert.notEqual(L.fact(current,f,()=>0),f);
 assert.equal(L.fact({...current,fact:f},f,()=>.9),f);
 assert.equal(L.facts({items:[{cat:'constructor'}]}).length,3);
 assert.equal(L.progress({time:0,duration:60000},60000).stage,4);
-console.log('PASS catalog (120 local WebPs), pricing, ETA stages, ledger dates/thresholds and facts');
+const delivery={time:0,duration:120000,rider:0};
+assert.equal(L.deliveryDelay(delivery,24000,()=>0),null);
+assert.equal(L.deliveryDelay({...delivery,fast:true},25000,()=>0),null);
+assert.deepEqual(L.deliveryDelay(delivery,120000,()=>0),{delayTried:true});
+assert.deepEqual(L.deliveryDelay(delivery,25000,()=>0),{delayTried:true,delayEvent:true,duration:180000});
+assert.equal(L.deliveryChat(delivery,0)[0],'我是刘师傅，这单我送');
+assert.equal(L.deliveryChat({...delivery,delayEvent:true},4).length,6);
+assert.deepEqual([0,.18,.4,.72,1].map(L.stageAt),[0,1,2,3,4]);
+assert.deepEqual(L.mapPoint(0),{x:86/520*100,y:78/360*100});
+assert.deepEqual(L.mapPoint(1),{x:428/520*100,y:292/360*100});
+assert.ok(L.mapPoint(.7).x>L.mapPoint(.4).x);
+assert.match(fs.readFileSync(path.join(base,'assets/delivery-map.svg'),'utf8'),/M 86 78 C .*428 292/);
+console.log('PASS catalog, promos, route/stage/delay rules, ledger/dwell/mood insights and facts');
 let registration;
 global.App=app=>assert.ok(app);
 global.Page=pg=>{registration=pg;};
 let stored=null, contexts=0, album='', failExport=false, failAlbum=false, failPhoto=false;
 const notices=[];
+const drawings=[];
 global.xhs={
   getStorageSync:()=>structuredClone(stored),
   setStorageSync:(_,s)=>{stored=structuredClone(s);},
@@ -48,7 +68,18 @@ global.xhs={
   getImageInfo:o=>failPhoto?o.fail():o.success({path:o.src,width:390,height:520}),
   createCanvasContext:()=>{
     contexts++;
-    return {setFontSize(){},setFillStyle(){},fillRect(){},fillText(){},drawImage(){},draw(_,callback){callback();}};
+    const log={text:[],fills:[],photo:null,corners:0};
+    drawings.push(log);
+    let color,point;
+    return {
+      setFontSize(){},setFillStyle(value){color=value;},setTextBaseline(){},
+      fillRect(...args){log.fills.push([...args,color]);},
+      fillText(s){log.text.push([s,color,point]);},
+      drawImage(...args){log.photo=args;},measureText(s){return {width:s.length*12};},
+      save(){},restore(){},translate(...args){point=args;},scale(){},
+      beginPath(){},moveTo(){},lineTo(){},quadraticCurveTo(){log.corners++;},closePath(){},fill(){},
+      draw(_,callback){callback();}
+    };
   },
   canvasToTempFilePath:o=>{
     assert.deepEqual([o.destWidth,o.destHeight,o.fileType],[1080,1440,'png']);
@@ -91,7 +122,32 @@ for(const p of config.pages) {
 console.log('PASS native entry point, page files, template tag balance, handlers and data roots');
 const [p]=pages;
 const event=dataset=>({currentTarget:{dataset}});
+const real={now:Date.now,setTimeout,clearTimeout,setInterval,clearInterval};
+let clock=+new Date(2026,3,10,23), nextId=0;
+const scheduled=new Map();
+function schedule(fn,ms,repeat) {
+  const id=++nextId;
+  scheduled.set(id,{fn,at:clock+ms,repeat});
+  return id;
+}
+function tick(ms) {
+  const target=clock+ms;
+  while (true) {
+    const entry=[...scheduled].filter(([,item])=>item.at<=target).sort((a,b)=>a[1].at-b[1].at)[0];
+    if (!entry) break;
+    const [id,item]=entry;
+    clock=item.at;
+    if(item.repeat) item.at+=item.repeat; else scheduled.delete(id);
+    item.fn();
+  }
+  clock=target;
+}
 async function run() {
+  Date.now=()=>clock;
+  Object.assign(global,{
+    setTimeout:(fn,ms)=>schedule(fn,ms,0),setInterval:(fn,ms)=>schedule(fn,ms,ms),
+    clearTimeout:id=>scheduled.delete(id),clearInterval:id=>scheduled.delete(id)
+  });
   try {
     p.onLoad();p.onShow();
     assert.equal(p.data.screen,'feed');
@@ -104,6 +160,9 @@ async function run() {
     assert.ok(p.data.swiperIndex<6);
     p.selectCategory(event({id:'drink'}));
     assert.ok(p.data.dishes.every(d=>d.cat==='drink'));
+    tick(3500);
+    p.onHide();tick(8000);p.onShow();
+    assert.equal(p.model.stay.drink,3500);
     p.buy(event({id:'tea'}));
     assert.equal(p.data.fast,false);
     p.cancelCheckout();
@@ -117,16 +176,40 @@ async function run() {
     p.checkCart();p.deliverySpeed(event({speed:'fast'}));p.confirmOrder();
     assert.equal(p.data.screen,'delivery');
     assert.equal(p.model.orders[0].duration,60000);
+    assert.equal(p.data.active.messages.length,1);
+    const from=p.data.active.mapX;
+    tick(11000);
+    assert.equal(p.data.active.status,'餐品制作中');
+    assert.ok(p.data.active.mapX>from);
+    p.toggleChat();assert.ok(p.data.chatOpen);
     assert.equal(p.data.cartCount,0);
     p.backFeed();
     assert.equal(p.data.tracking,p.model.orders[0].id);
     p.model.orders[0].time-=60001;
     p.track(event({id:p.model.orders[0].id}));
+    assert.equal(p.data.active.stage,4);
+    assert.ok(p.data.active.messages.length>=4);
+    tick(850);
     assert.ok(p.data.first);
     assert.equal(p.data.screen,'reveal');
+    assert.equal(p.data.revealStep,1);
+    await p.makePoster();assert.equal(p.data.poster,'');
+    tick(800);assert.equal(p.data.revealStep,2);
+    tick(1800);assert.equal(p.data.revealStep,3);
+    tick(800);assert.equal(p.data.revealStep,4);
+    p.onHide();tick(800);p.onShow();assert.equal(p.data.revealStep,5);
+    tick(600);assert.equal(p.data.revealStep,6);
+    tick(400);assert.equal(p.data.revealStep,7);
     assert.equal(p.data.orderCells[1].value,'¥0');
     await p.makePoster();p.savePoster();
     assert.equal(album,'mock://poster.png');
+    const [revealPoster]=drawings;
+    assert.deepEqual(revealPoster.fills[0],[0,0,540,720,'#f3f1ec']);
+    assert.ok(revealPoster.text.some(a=>a[0]==='没点战报'));
+    assert.ok(revealPoster.text.some(a=>a[0]==='冷知识 · '+p.model.orders[0].fact));
+    assert.ok(revealPoster.text.some(a=>a[0]==='配图由 AI 生成'));
+    assert.deepEqual(revealPoster.photo.slice(-4),[36,113,468,260]);
+    assert.equal(revealPoster.corners,4);
     failAlbum=true;p.savePoster();failAlbum=false;
     assert.equal(notices.at(-1),'未能保存，请检查相册权限');
     p.closePoster();
@@ -135,6 +218,7 @@ async function run() {
     p.leaveReveal();
     p.selectTab(event({screen:'archive'}));
     assert.equal(p.data.total,'¥24');
+    assert.ok(p.data.archiveLines.includes('你在「饮料」上停得最久。'));
     p.openAbout();assert.ok(p.data.about);p.closeAbout();
     failExport=true;await p.makePoster();
     assert.equal(p.data.posterBusy,false);
@@ -142,23 +226,42 @@ async function run() {
     failExport=false;failPhoto=true;
     await p.makePoster();
     assert.equal(p.data.poster,'mock://poster.png');p.closePoster();
+    const archivePoster=drawings.at(-1);
+    assert.deepEqual(archivePoster.fills[0],[0,0,540,720,'#0a0908']);
+    assert.equal(archivePoster.photo,null);
+    assert.ok(archivePoster.text.some(a=>a[0]==='省钱账本'));
+    assert.ok(archivePoster.text.some(a=>a[0]==='点' && a[1]==='#ff5538'));
+    assert.ok(archivePoster.text.some(a=>a[0]==='累计留下 ¥24 · 1 笔'));
     p.backFeed();p.buy(event({id:'tea'}));p.confirmOrder();
     assert.ok(p.model.orders[0].duration>=480000);
     p.model.orders[0].time-=3600000;
     p.onHide();p.onShow();
-    assert.ok(!p.data.first && p.data.flipped);
+    tick(850);
+    assert.ok(!p.data.first);
+    assert.equal(p.data.revealStep,0);
+    tick(200);assert.equal(p.data.revealStep,1);
+    tick(500);assert.equal(p.data.revealStep,2);
+    tick(600);assert.equal(p.data.revealStep,3);
     assert.notEqual(p.model.orders[0].fact,p.model.orders[1].fact);
     p.chooseMood(event({index:0}));
     p.model.orders[0].followAt=Date.now()-1;
     p.leaveReveal();assert.equal(p.data.screen,'follow');
-    p.deferFollow();assert.equal(p.data.screen,'feed');
-    p.model.orders[0].followAt=Date.now()-1;
-    p.onShow();p.answerFollow(event({answer:'still'}));
-    assert.ok(p.model.orders[0].lasting);
+    p.model.orders[1].followAt=Date.now();
+    p.answerFollow(event({answer:'skip'}));
+    assert.equal(p.data.screen,'follow');
+    assert.equal(p.model.orders[0].followUpMood,null);
+    p.answerFollow(event({answer:'still'}));
+    assert.equal(p.data.screen,'feed');
+    assert.ok(p.model.orders[1].lasting);
     assert.ok(stored.orders[0].followedAt);
+    p.onHide();p.onShow();assert.equal(p.data.screen,'feed');
     assert.equal(contexts,3);
     assert.equal(p.onShareAppMessage().path,'/pages/home/index');
-    console.log('PASS mocked flow: swipe, category, cart/promo/cancel, two delivery speeds, first/repeat reveal, optional mood, follow-up, ledger, poster and error/permission paths');
-  } finally {p.onUnload();}
+    console.log('PASS mocked flow: foreground dwell, promos, animated delivery state, timed first/repeat reveal, next-day follow-up, round7 poster commands, and error/permission paths');
+  } finally {
+    p.onUnload();
+    Object.assign(global,{setTimeout:real.setTimeout,clearTimeout:real.clearTimeout,setInterval:real.setInterval,clearInterval:real.clearInterval});
+    Date.now=real.now;
+  }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

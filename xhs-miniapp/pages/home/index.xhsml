@@ -64,33 +64,50 @@
     <button xhs:else bindtap="backFeed">继续逛逛</button>
   </scroll-view>
   <scroll-view xhs:if="{{screen === 'delivery' && active}}" class="page" scroll-y="{{true}}">
-    <text class="headline">{{active.status}} · 约 {{active.minutes}} 分钟</text>
-    <text class="muted">{{active.name}}</text>
+    <text class="headline">{{active.stage === 4 ? '订单已送达' : (active.fast ? '极速达' : '订单配送')}}</text>
+    <view class="status"><text>{{active.status}}</text><text xhs:if="{{active.stage < 4}}" class="eta">预计 {{active.minutes}} 分钟送达</text></view>
+    <view class="driver">
+      <image class="avatar" src="{{active.avatar}}" mode="aspectFill" />
+      <view class="grow">
+        <text class="strong">{{active.riderName}}</text><text class="muted">{{active.plate}}</text>
+        <text class="bubble">{{active.messages[active.messages.length - 1]}}</text>
+        <button xhs:if="{{active.messages.length > 1}}" class="chat-toggle" bindtap="toggleChat">{{chatOpen ? '收起之前的消息' : '之前的消息'}}</button>
+        <block xhs:if="{{chatOpen}}">
+          <block xhs:for="{{active.messages}}" xhs:key="*this">
+            <text xhs:if="{{index < active.messages.length - 1}}" class="bubble">{{item}}</text>
+          </block>
+        </block>
+      </view>
+    </view>
     <view class="map" aria-label="配送示意地图">
-      <view class="road road-a"></view><view class="road road-b"></view><view class="route"></view>
-      <text class="map-label start">店</text><text class="map-label end">门口</text>
-      <view class="rider-pin" style="left: {{active.mapX}}%; top: {{active.mapY}}%;"></view>
+      <view class="map-stage" style="transform: translate({{active.cameraX}}%, {{active.cameraY}}%);">
+        <image class="map-art" src="/assets/delivery-map.svg" mode="scaleToFill" />
+        <view class="rider-pin" style="left: {{active.mapX}}%; top: {{active.mapY}}%;"></view>
+      </view>
       <text class="map-note">配送示意</text>
     </view>
-    <view class="panel">
-      <text class="muted">{{active.riderName}} · 骑手消息</text>
-      <text xhs:if="{{!active.messages.length}}">正在等待商家备餐。</text>
-      <text xhs:for="{{active.messages}}" xhs:key="*this">{{item}}</text>
-    </view>
-    <view class="panel"><view xhs:for="{{active.timeline}}" xhs:key="label" class="{{item.active ? 'accent' : 'muted'}}">{{item.active ? '●' : '○'}} {{item.label}}</view></view>
-    <button bindtap="backFeed">继续逛逛</button>
+    <view class="timeline"><view xhs:for="{{active.timeline}}" xhs:key="label" class="step {{item.active ? 'on' : ''}}"><view class="dot"></view><text>{{item.label}}</text></view></view>
+    <button xhs:if="{{active.stage < 4}}" bindtap="backFeed">继续逛逛</button>
   </scroll-view>
-  <scroll-view xhs:if="{{screen === 'reveal'}}" class="page paper" scroll-y="{{true}}">
+  <scroll-view xhs:if="{{screen === 'reveal'}}" class="page {{!first || revealStep >= 2 ? 'paper' : ''}}" scroll-y="{{true}}">
     <view class="reveal">
-      <text class="headline">{{first ? '门口什么也没有。' : '又一单，没有真的发生。'}}</text>
-      <text class="price">{{orderCells[2].value}} {{first ? '也没有离开你。' : '留下了。'}}</text>
-      <text xhs:if="{{first}}" class="flip {{flipped ? 'flipped' : ''}}">{{flipped ? '没点' : '美点'}}</text>
-      <view xhs:if="{{flipped}}">
-        <view class="grid"><view xhs:for="{{orderCells}}" xhs:key="label"><text class="muted">{{item.label}}</text><text class="strong">{{item.value}}</text></view></view>
+      <text xhs:if="{{first && revealStep === 1}}" class="reveal-line">已送达。</text>
+      <text xhs:if="{{first && revealStep >= 2}}" class="reveal-line">门口什么也没有。</text>
+      <text xhs:if="{{first && revealStep >= 3}}" class="reveal-line reveal-in">{{orderCells[2].value}} 也没有离开你。</text>
+      <view xhs:if="{{first && revealStep >= 4}}" class="flip reveal-in {{revealStep >= 5 ? 'flipped' : ''}}">
+        <text class="word-before">美点</text><text class="word-after">没点</text>
+      </view>
+      <text xhs:if="{{!first && revealStep >= 1}}" class="reveal-line reveal-in">又一单，没有真的发生。</text>
+      <text xhs:if="{{!first && revealStep >= 2}}" class="reveal-line reveal-in">{{orderCells[2].value}} 留下了。</text>
+      <view xhs:if="{{first ? revealStep >= 6 : revealStep >= 3}}" class="grid reveal-in">
+        <view xhs:for="{{orderCells}}" xhs:key="label"><text class="muted">{{item.label}}</text><text class="strong">{{item.value}}</text></view>
+      </view>
+      <view xhs:if="{{first ? revealStep >= 7 : revealStep >= 3}}" class="reveal-in">
         <view class="fact"><text class="muted">冷知识</text><text>{{coldFact}}</text></view>
         <text class="muted">现在还想吃吗？</text>
         <button xhs:for="{{moods}}" xhs:key="*this" class="mood {{mood === index ? 'chosen' : ''}}" data-index="{{index}}" bindtap="chooseMood">{{item}}</button>
         <button bindtap="leaveReveal">{{mood < 0 ? '跳过' : moodAction}}</button>
+        <button xhs:if="{{mood >= 0}}" bindtap="keepBrowsing">继续逛逛</button>
         <button class="outline" bindtap="makePoster" loading="{{posterBusy}}" disabled="{{posterBusy}}">生成战报</button>
       </view>
     </view>
@@ -122,11 +139,12 @@
   </scroll-view>
   <scroll-view xhs:if="{{screen === 'follow'}}" class="page paper" scroll-y="{{true}}">
     <view class="reveal">
-      <text class="headline">过了一夜，还想吃吗？</text>
-      <text>{{followName}}</text>
+      <text class="reveal-line reveal-in">隔了一天。</text>
+      <text class="reveal-line reveal-in">{{followName}}</text>
+      <text class="reveal-line reveal-in">现在还想吃吗？</text>
       <button class="mood" data-answer="still" bindtap="answerFollow">还是想吃</button>
-      <button class="mood" data-answer="passed" bindtap="answerFollow">已经过去了</button>
-      <button bindtap="deferFollow">稍后</button>
+      <button class="mood" data-answer="passed" bindtap="answerFollow">好像过去了</button>
+      <button data-answer="skip" bindtap="answerFollow">跳过</button>
     </view>
   </scroll-view>
   <canvas canvas-id="posterCanvas" class="canvas"></canvas>
