@@ -1,0 +1,149 @@
+<view class="shell">
+  <view xhs:if="{{screen === 'feed' || screen === 'orders' || screen === 'archive'}}" class="top">
+    <text class="brand">{{seen ? '没' : '美'}}<text class="accent">点</text></text>
+    <view class="tabs">
+      <button class="{{screen === 'feed' ? 'selected' : ''}}" bindtap="selectTab" data-screen="feed">推荐</button>
+      <button class="{{screen === 'orders' ? 'selected' : ''}}" bindtap="selectTab" data-screen="orders">订单</button>
+      <button xhs:if="{{seen}}" class="{{screen === 'archive' ? 'selected' : ''}}" bindtap="selectTab" data-screen="archive">档案</button>
+    </view>
+  </view>
+  <block xhs:if="{{screen === 'feed'}}">
+    <scroll-view class="categories" scroll-x="{{true}}">
+      <button xhs:for="{{categories}}" xhs:key="id" class="{{category === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectCategory">{{item.name}}</button>
+    </scroll-view>
+    <button xhs:if="{{tracking}}" class="tracking" data-id="{{tracking}}" bindtap="track">查看配送</button>
+    <swiper class="feed" vertical="{{true}}" current="{{swiperIndex}}" bindchange="swipe">
+      <swiper-item xhs:for="{{dishes}}" xhs:key="id">
+        <view class="slide">
+          <image class="photo" src="{{item.image}}" mode="aspectFill" />
+          <view class="shade"></view>
+          <text class="ai">配图由 AI 生成</text>
+          <view class="dish">
+            <text class="muted">{{item.shop}} · {{item.dist}} · 约 {{item.minutes}} 分钟</text>
+            <text class="headline">{{item.name}}</text>
+            <text>{{item.desc}}</text>
+            <text class="muted">★ {{item.rating}} · 月售 {{item.monthly}}</text>
+            <text xhs:if="{{item.secondHalfPrice}}" class="accent">第二杯半价</text>
+            <view class="buyline"><text class="price">{{item.priceText}}</text><text class="muted original">{{item.originalText}}</text></view>
+            <view class="actions">
+              <button class="secondary" data-id="{{item.id}}" bindtap="add">加购物车</button>
+              <button class="primary" data-id="{{item.id}}" bindtap="buy">现在下单</button>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view xhs:if="{{cartCount}}" class="bottom"><text>{{cartCount}} 件 · {{cartPrice}}</text><button class="primary" bindtap="openCart">去结算</button></view>
+  </block>
+  <scroll-view xhs:if="{{screen === 'cart' || screen === 'checkout'}}" class="page" scroll-y="{{true}}">
+    <text class="headline">{{screen === 'cart' ? '购物车' : '确认订单'}}</text>
+    <view xhs:for="{{rows}}" xhs:key="id" class="panel cartrow">
+      <image class="thumb" src="{{item.image}}" mode="aspectFill" />
+      <view class="grow"><text>{{item.name}}</text><text class="muted">{{item.priceText}} × {{item.qty}}</text></view>
+      <view xhs:if="{{screen === 'cart'}}" class="actions">
+        <button bindtap="modifyCart" data-id="{{item.id}}" data-delta="-1">−</button>
+        <button bindtap="modifyCart" data-id="{{item.id}}" data-delta="1">＋</button>
+      </view>
+    </view>
+    <view xhs:if="{{rows.length}}" class="panel">
+      <view xhs:if="{{screen === 'checkout'}}">
+        <text class="muted">配送方式</text>
+        <view class="actions speeds">
+          <button class="{{!fast ? 'selected' : ''}}" data-speed="normal" bindtap="deliverySpeed">标准配送</button>
+          <button class="{{fast ? 'selected' : ''}}" data-speed="fast" bindtap="deliverySpeed">极速达 · 约 1 分钟</button>
+        </view>
+        <text xhs:if="{{half}}" class="accent">第二杯半价 · 省 {{half}}</text>
+        <text xhs:if="{{promo}}" class="muted">合计优惠 {{promo}}</text>
+      </view>
+      <text class="price">{{sum}}</text>
+      <button xhs:if="{{screen === 'cart'}}" class="primary" bindtap="checkCart">去结算</button>
+      <button xhs:else class="primary" bindtap="confirmOrder">确认下单</button>
+    </view>
+    <text xhs:if="{{!rows.length}}" class="muted">购物车还是空的。</text>
+    <button xhs:if="{{screen === 'checkout'}}" bindtap="cancelCheckout">取消</button>
+    <button xhs:else bindtap="backFeed">继续逛逛</button>
+  </scroll-view>
+  <scroll-view xhs:if="{{screen === 'delivery' && active}}" class="page" scroll-y="{{true}}">
+    <text class="headline">{{active.status}} · 约 {{active.minutes}} 分钟</text>
+    <text class="muted">{{active.name}}</text>
+    <view class="map" aria-label="配送示意地图">
+      <view class="road road-a"></view><view class="road road-b"></view><view class="route"></view>
+      <text class="map-label start">店</text><text class="map-label end">门口</text>
+      <view class="rider-pin" style="left: {{active.mapX}}%; top: {{active.mapY}}%;"></view>
+      <text class="map-note">配送示意</text>
+    </view>
+    <view class="panel">
+      <text class="muted">{{active.riderName}} · 骑手消息</text>
+      <text xhs:if="{{!active.messages.length}}">正在等待商家备餐。</text>
+      <text xhs:for="{{active.messages}}" xhs:key="*this">{{item}}</text>
+    </view>
+    <view class="panel"><view xhs:for="{{active.timeline}}" xhs:key="label" class="{{item.active ? 'accent' : 'muted'}}">{{item.active ? '●' : '○'}} {{item.label}}</view></view>
+    <button bindtap="backFeed">继续逛逛</button>
+  </scroll-view>
+  <scroll-view xhs:if="{{screen === 'reveal'}}" class="page paper" scroll-y="{{true}}">
+    <view class="reveal">
+      <text class="headline">{{first ? '门口什么也没有。' : '又一单，没有真的发生。'}}</text>
+      <text class="price">{{orderCells[2].value}} {{first ? '也没有离开你。' : '留下了。'}}</text>
+      <text xhs:if="{{first}}" class="flip {{flipped ? 'flipped' : ''}}">{{flipped ? '没点' : '美点'}}</text>
+      <view xhs:if="{{flipped}}">
+        <view class="grid"><view xhs:for="{{orderCells}}" xhs:key="label"><text class="muted">{{item.label}}</text><text class="strong">{{item.value}}</text></view></view>
+        <view class="fact"><text class="muted">冷知识</text><text>{{coldFact}}</text></view>
+        <text class="muted">现在还想吃吗？</text>
+        <button xhs:for="{{moods}}" xhs:key="*this" class="mood {{mood === index ? 'chosen' : ''}}" data-index="{{index}}" bindtap="chooseMood">{{item}}</button>
+        <button bindtap="leaveReveal">{{mood < 0 ? '跳过' : moodAction}}</button>
+        <button class="outline" bindtap="makePoster" loading="{{posterBusy}}" disabled="{{posterBusy}}">生成战报</button>
+      </view>
+    </view>
+  </scroll-view>
+  <scroll-view xhs:if="{{screen === 'orders' || screen === 'archive'}}" class="page" scroll-y="{{true}}">
+    <view xhs:if="{{seen}}" class="panel">
+      <text class="muted">{{screen === 'archive' ? '省钱账本' : '留下'}}</text>
+      <text class="headline">{{total}}</text>
+      <view xhs:if="{{screen === 'orders'}}" class="grid">
+        <view><text class="muted">模拟订单</text><text class="strong">{{total}}</text></view>
+        <view><text class="muted">实际支付</text><text class="strong">¥0</text></view>
+        <view><text class="muted">完成</text><text class="strong">{{count}} 笔</text></view>
+      </view>
+      <view class="grid"><view xhs:for="{{ledgerCells}}" xhs:key="label"><text class="muted">{{item.label}}</text><text class="strong">{{item.value}}</text></view></view>
+      <button xhs:if="{{screen === 'archive' && hasLatest}}" class="primary" bindtap="makePoster" loading="{{posterBusy}}" disabled="{{posterBusy}}">生成战报</button>
+    </view>
+    <block xhs:if="{{screen === 'orders'}}">
+      <view xhs:for="{{orders}}" xhs:key="id" class="panel">
+        <text class="strong">{{item.name}} · {{item.price}}</text>
+        <text class="muted">{{item.stamp}} · {{item.status}}</text>
+        <button xhs:if="{{!item.revealed}}" class="secondary" data-id="{{item.id}}" bindtap="track">{{item.stage === 4 ? '查看订单' : '查看配送'}}</button>
+      </view>
+      <text xhs:if="{{!orders.length}}" class="muted">暂无订单，上滑挑点好吃的吧。</text>
+    </block>
+    <block xhs:else>
+      <text class="archive-line" xhs:for="{{archiveLines}}" xhs:key="*this">{{item}}</text>
+    </block>
+    <button class="outline" bindtap="openAbout">关于美点</button>
+  </scroll-view>
+  <scroll-view xhs:if="{{screen === 'follow'}}" class="page paper" scroll-y="{{true}}">
+    <view class="reveal">
+      <text class="headline">过了一夜，还想吃吗？</text>
+      <text>{{followName}}</text>
+      <button class="mood" data-answer="still" bindtap="answerFollow">还是想吃</button>
+      <button class="mood" data-answer="passed" bindtap="answerFollow">已经过去了</button>
+      <button bindtap="deferFollow">稍后</button>
+    </view>
+  </scroll-view>
+  <canvas canvas-id="posterCanvas" class="canvas"></canvas>
+  <view xhs:if="{{poster}}" class="modal">
+    <view class="dialog">
+      <image class="preview" src="{{poster}}" mode="aspectFit" />
+      <button class="primary" bindtap="savePoster">保存到相册</button>
+      <button bindtap="closePoster">关闭</button>
+    </view>
+  </view>
+  <view xhs:if="{{about}}" class="modal">
+    <view class="dialog">
+      <text class="headline">关于美点</text>
+      <text>美点是一款用夜宵冷知识陪你缓一缓的模拟工具。商家、骑手和配送均为虚构，不会产生真实支付或配送。</text>
+      <text>菜品配图由 AI 生成。热量和慢跑换算仅作科普估算，不是饮食或运动建议。</text>
+      <text>购物车和体验记录保存在当前设备。只有点击保存海报时才会请求相册权限。</text>
+      <button class="primary" bindtap="closeAbout">关闭</button>
+    </view>
+  </view>
+</view>
