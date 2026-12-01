@@ -1,13 +1,15 @@
 :root{
   --bg:#0a0908;--ink:#fff;--muted:rgba(255,255,255,.62);
   --accent:#FF5538;--accent-bg:#be321d;--good:#3ecf8e;--line:rgba(255,255,255,.1);
+  --paper:#f3f1ec;--paper-ink:#161412;--paper-muted:#615b53;
+  --paper-rule:rgba(22,20,18,.2);--fact-rule:#9b9184;
   --r12:12px;--r18:18px;--r28:28px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;overflow:hidden}
-body.reveal-paper{background:#f3f1ec;color:#161412}
+body.reveal-paper{background:var(--paper);color:var(--paper-ink)}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #app{height:100%;height:100dvh;display:flex;flex-direction:column}
 
@@ -179,7 +181,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   display:flex;flex-direction:column;justify-content:center;justify-content:safe center;overflow:auto;
   padding:48px 28px calc(32px + env(safe-area-inset-bottom))}
 .reveal-screen>*{flex-shrink:0}
-.reveal-screen.paper{background:#f3f1ec;color:#161412}
+.reveal-screen.paper{background:var(--paper);color:var(--paper-ink)}
 .reveal-line{font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:1.35;
   visibility:hidden;opacity:0;transform:translateY(10px);margin:0 0 14px}
 .reveal-line.on{visibility:visible;opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
@@ -201,10 +203,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .tri div{text-align:left}
 .tri b{display:block;font-size:16px;font-weight:800;margin-top:4px}
 .tri span{font-size:10px;color:rgba(255,255,255,.4)}
-.reveal-screen.paper .tri span{color:#615b53}
-.food-fact{visibility:hidden;opacity:0;border-left:2px solid #9b9184;padding:0 0 0 10px;margin:0 0 16px}
+.reveal-screen.paper .tri span{color:var(--paper-muted)}
+.food-fact{visibility:hidden;opacity:0;border-left:2px solid var(--fact-rule);padding:0 0 0 10px;margin:0 0 16px}
 .food-fact.on{visibility:visible;opacity:1;transition:opacity .5s ease}
-.food-fact b{font-size:11px;color:#615b53;letter-spacing:.08em}
+.food-fact b{font-size:11px;color:var(--paper-muted);letter-spacing:.08em}
 .food-fact p{font-size:14px;line-height:1.5;margin:3px 0 0}
 .mood{visibility:hidden;opacity:0}
 .mood.on{visibility:visible;opacity:1;transition:opacity .5s ease}

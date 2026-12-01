@@ -318,12 +318,27 @@ function ledgerStats() {
   return { kept, month, kcal, count, days: dates.size, title, latest };
 }
 
-function ledgerDetails({ kcal, days, title }) {
-  return `<div class="tri-mini">
-    <div><span>累计少吃</span><b>约 ${kcal} kcal</b></div>
-    <div><span>坚持天数</span><b>${days} 天</b></div>
-    <div><span>称号</span><b>${title}</b></div>
-  </div>`;
+function ledgerMetrics({ kcal, days, title }) {
+  return [['累计少吃', `约 ${kcal} kcal`], ['坚持天数', `${days} 天`], ['称号', title]];
+}
+
+function orderMetrics(amount) {
+  return [['模拟订单', money(amount)], ['实际支付', '¥0'], ['留下', money(amount)]];
+}
+
+function metricCells(metrics) {
+  return metrics.map(([label, value]) => `<div><span>${label}</span><b>${value}</b></div>`).join('');
+}
+
+function ledgerDetails(ledger) {
+  return `<div class="tri-mini">${metricCells(ledgerMetrics(ledger))}</div>`;
+}
+
+function orderItemSummary(o) {
+  const items = o.items || [];
+  const dish = items[0];
+  const qty = dish?.qty > 1 ? ` ×${dish.qty}` : '';
+  return itemName(dish, '夜宵') + qty + (items.length > 1 ? ` 等 ${items.length} 种` : '');
 }
 
 function showToast(text) {
@@ -361,14 +376,20 @@ async function shareDishImage(dish) {
   }
 }
 
-async function makeShareCard(o, ledger) {
+async function makeShareCard(o, ledger, fromArchive = false) {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1440;
   const ctx = canvas.getContext('2d');
-  const text = (value, x, y, size, color = NIGHT, weight = 600, width = 936) => {
+  const theme = getComputedStyle(document.body);
+  const token = name => theme.getPropertyValue(name).trim();
+  const bg = token(fromArchive ? '--bg' : '--paper');
+  const ink = token(fromArchive ? '--ink' : '--paper-ink');
+  const muted = token(fromArchive ? '--muted' : '--paper-muted');
+  const line = token(fromArchive ? '--line' : '--paper-rule');
+  const text = (value, x, y, size, color = ink, weight = 600, width = 936) => {
     ctx.fillStyle = color;
-    ctx.font = `${weight} ${size}px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`;
+    ctx.font = `${weight} ${size}px ${theme.fontFamily}`;
     ctx.fillText(value, x, y, width);
   };
   const fill = (x, y, w, h, color) => {
@@ -379,12 +400,33 @@ async function makeShareCard(o, ledger) {
   const photo = await shareDishImage(dish);
   const kcal = orderKcal(o);
   const jog = kcal ? Math.max(1, Math.round(kcal / JOG_KCAL_PER_MIN)) : 0;
+  const metrics = (entries, y) => entries.forEach(([label, value], i) => {
+    const x = 72 + 312 * i;
+    text(label, x, y, 26, muted, 600, 294);
+    text(value, x, y + 44, 37, ink, 800, 294);
+  });
 
-  fill(0, 0, 1080, 1440, PAPER);
-  text('美点 → 没点', 72, 82, 34);
-  text('没点战报', 72, 190, 88, NIGHT, 800);
+  fill(0, 0, 1080, 1440, bg);
+  if (fromArchive) {
+    text('没', 72, 86, 44, ink, 800);
+    text('点', 116, 86, 44, token('--accent'), 800);
+  } else {
+    text('没', 72, 86, 39, ink, 700);
+    text('点', 119, 86, 39, ink, 700);
+  }
+  text(fromArchive ? '省钱账本' : '没点战报', 72, 171, 70, ink, 800);
+  text(fromArchive ? '最近一笔已完成订单' : '本单', 72, 211, 26, muted);
   const photoY = 226, photoW = 936, photoH = 520;
-  fill(72, photoY, photoW, photoH, NIGHT);
+  const radius = parseFloat(token('--r12')) * 3;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(72 + radius, photoY);
+  ctx.arcTo(72 + photoW, photoY, 72 + photoW, photoY + photoH, radius);
+  ctx.arcTo(72 + photoW, photoY + photoH, 72, photoY + photoH, radius);
+  ctx.arcTo(72, photoY + photoH, 72, photoY, radius);
+  ctx.arcTo(72, photoY, 72 + photoW, photoY, radius);
+  ctx.clip();
+  fill(72, photoY, photoW, photoH, token('--bg'));
   if (photo) {
     const [fx, fy] = (byId(dish.id)?.focal || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
     const scale = Math.max(photoW / photo.naturalWidth, photoH / photo.naturalHeight);
@@ -392,36 +434,30 @@ async function makeShareCard(o, ledger) {
     ctx.drawImage(photo, (photo.naturalWidth - w) * fx, (photo.naturalHeight - h) * fy,
       w, h, 72, photoY, photoW, photoH);
   } else {
-    text('门口什么也没有。', 120, 505, 58, PAPER);
+    text('门口什么也没有。', 120, 505, 58, token('--paper'));
   }
-  text(o.items?.length > 1 ? `模拟订单 · 共 ${o.items.length} 种` : '模拟订单', 72, 797, 27);
-  const orderName = itemName(dish, '夜宵') + (dish?.qty > 1 ? ` ×${dish.qty}` : '');
-  text(orderName, 72, 850, 42, NIGHT, 700, 685);
-  ctx.textAlign = 'right';
-  text(money(orderAmount(o)), 1008, 850, 42, NIGHT, 700, 230);
-  ctx.textAlign = 'left';
-  fill(72, 872, 936, 2, '#bbb6ad');
-  text('实际支付', 72, 938, 32);
-  text('¥0', 72, 1031, 92, NIGHT, 800);
-  text(`少吃约 ${kcal} kcal`, 528, 951, 39, NIGHT, 700, 480);
-  text(`约合慢跑 ${jog} 分钟`, 528, 1009, 31, NIGHT, 600, 480);
-  fill(72, 1074, 936, 2, '#bbb6ad');
-  text(`本月留下 ${money(ledger.month)}`, 72, 1142, 35, NIGHT, 600, 450);
-  text(`累计留下 ${money(ledger.kept)}`, 528, 1142, 35, NIGHT, 600, 480);
-  text(ledger.title, 72, 1222, 49, NIGHT, 800);
-  text('冷知识 · ' + foodFactFor(o), 72, 1264, 23, NIGHT, 600);
-  fill(0, 1280, 1080, 160, NIGHT);
-  text(SHARE_FOOTER, 72, 1371, 34, PAPER);
-  text('热量与运动换算仅为估算', 72, 1413, 23, PAPER);
+  ctx.restore();
+  text(orderItemSummary(o), 72, 811, 41, ink, 700);
+  metrics(orderMetrics(orderAmount(o)), 865);
+  text(`本单少吃约 ${kcal} kcal · 约合慢跑 ${jog} 分钟`, 72, 957, 28, muted);
+  fill(72, 989, 936, 2, line);
+  text(`累计留下 ${money(ledger.kept)} · ${ledger.count} 笔`, 72, 1044, 40, ink, 800);
+  text(`本月留下 ${money(ledger.month)}`, 72, 1089, 28, muted);
+  metrics(ledgerMetrics(ledger), 1140);
+  fill(72, 1217, 5, 50, token(fromArchive ? '--muted' : '--fact-rule'));
+  text('冷知识 · ' + foodFactFor(o), 94, 1249, 23, ink, 600, 914);
+  fill(72, 1300, 936, 2, line);
+  text(SHARE_FOOTER, 72, 1358, 32, ink, 700);
+  text('热量与运动换算仅为估算', 72, 1403, 24, muted);
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 
-function bindShareCard(button, order) {
+function bindShareCard(button, order, fromArchive = false) {
   if (!button || !order) return;
   button.onclick = async () => {
     button.disabled = true;
     try {
-      const png = await makeShareCard(order, ledgerStats());
+      const png = await makeShareCard(order, ledgerStats(), fromArchive);
       if (!png) throw new Error('PNG unavailable');
       if (button.isConnected) showShareCard(png, button);
     } catch (_) {
@@ -977,7 +1013,7 @@ function ordersPage() {
       const status = o.done ? '已送达' : '配送中';
       return `<div class="order-card">
         <div class="topline">
-          <b>${itemName(o.items[0])}${o.items.length > 1 ? ` 等${o.items.length}件` : ''}</b>
+          <b>${orderItemSummary(o)}</b>
           <b>${money(amt)}</b>
         </div>
         <div class="tiny" style="margin-top:7px">
@@ -1611,9 +1647,7 @@ function startReveal(o) {
       <p class="reveal-line money" id="r3" aria-hidden="true">${money(amt)} 也没有离开你。</p>
       <div class="brand-flip" id="rBrand" aria-hidden="true"><span class="word word-a">美点</span><span class="word word-b" aria-hidden="true">没点</span></div>
       <div class="tri" id="rTri" aria-hidden="true">
-        <div><span>模拟订单</span><b>${money(amt)}</b></div>
-        <div><span>实际支付</span><b>¥0</b></div>
-        <div><span>留下</span><b>${money(amt)}</b></div>
+        ${metricCells(orderMetrics(amt))}
       </div>
       ${moodBlock(o.foodFact)}
     </div>`;
@@ -1656,17 +1690,19 @@ function startReveal(o) {
   $('#app').innerHTML = `<div class="reveal-screen paper" id="revealScreen">
     <p class="reveal-line" id="r1" aria-hidden="true">又一单，没有真的发生。</p>
     <p class="reveal-line" id="r2" aria-hidden="true">${money(amt)} 留下了。</p>
+    <div class="tri" id="rTri" aria-hidden="true">${metricCells(orderMetrics(amt))}</div>
     ${moodBlock(o.foodFact)}
   </div>`;
   bindRevealActions(o, amt);
   if (slow) {
     revealShow($('#r1'));
     revealShow($('#r2'));
+    revealShow($('#rTri'));
     showRevealChoices(o);
   } else {
     t(() => revealShow($('#r1')), 200);
     t(() => revealShow($('#r2')), 700);
-    t(() => showRevealChoices(o), 1300);
+    t(() => { revealShow($('#rTri')); showRevealChoices(o); }, 1300);
   }
 }
 
@@ -1760,7 +1796,7 @@ function render() {
     const ledger = ledgerStats();
     app.innerHTML = archivePage(ledger);
     bindTop();
-    bindShareCard($('#archiveShare'), ledger.latest);
+    bindShareCard($('#archiveShare'), ledger.latest, true);
     return;
   }
   if (state.page === 'followup') {
